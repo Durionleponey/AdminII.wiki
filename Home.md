@@ -1,6 +1,6 @@
 For no reason, here is the Death Star :
 
-```
+
   .                 .               .         __---__     .
       .   .                 .    .     .   .-'...:...'-.
                     .                     / .__. : .  . \
@@ -14,4 +14,3 @@ For no reason, here is the Death Star :
   .      .       .                       \  .  . : .  .  /   .
  .     .                .      .      .   \._........._./  .
     .      .                                 -..___..-
-```
