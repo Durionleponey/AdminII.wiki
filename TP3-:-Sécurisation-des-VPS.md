@@ -13,20 +13,38 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 - [✅] Mettre à jour le système d'exploitation.
 a) ce qui est réalisé:
+sudo apt update: pour recharger les dernières version des sources.
+sudo apt upgrade: pour mettre à jours
 b) documentation de la commandes:
-c) validation de son implémentation :
 
+c) validation de son implémentation :
+quand je refais les commandes aucune mise à jour est disponible.
 
 - [✅] Modifier le port d'écoute SSH par défaut. 
 a) ce qui est réalisé:
+sudo nano /etc/ssh/sshd_config
+enlever le '#' du commentaire de Port et remplacer le nombre par un port autre qui n'est pas utilisé.
+Sauvé, relancer sshd (sudo systemctl restart sshd)
 b) documentation de la commandes:
 c) validation de son implémentation : 
+quand on est loggé sudo ss -ptnlu. regarder le port d'écoute de sshd j'utilise sudo pour afficher les nom de service
+
+quand on est hors de la machine nmap -p- adresse ip. Le '-p-' sert à scanner tout les ports de la machine.
+
 - [✅] Créer un utilisateur avec des droits restreints
 a) ce qui est réalisé:
+sudo adduser normal
+configuration des mdp ect
+sudo usermod -aG docker normal
 b) documentation de la commandes:
 c) validation de son implémentation :
+
+groups normal
+cat /etc/passwd
+lire le nouvel utilisateur ou essayer de se connecter en ssh
 - [✅] Désactiver l'accès SSH de l'utilisateur ```root```
 a) ce qui est réalisé:
+
 b) documentation de la commandes:
 c) validation de son implémentation :
 - [✅] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
