@@ -44,17 +44,69 @@ cat /etc/passwd
 lire le nouvel utilisateur ou essayer de se connecter en ssh
 - [✅] Désactiver l'accès SSH de l'utilisateur ```root```
 a) ce qui est réalisé:
+sudo nano /etc/ssh/sshd_config
+modification deu PermitRootLogin en no
+restart du service
+b) documentation de la commandes:
+c) validation de son implémentation 
+- [✅] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+a) ce qui est réalisé:
+sudo apt-get install iptables (pour voit si le part feu est installer et à jour)
+sudo iptables -A INPUT -i lo -j ACCEPT (lo = loopback accepte les communications en interne)
+sudo -s iptables-save -c (sauvegardé les modifs)
+
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:http
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:49947
+
+Chain FORWARD (policy DROP)
+target     prot opt source               destination
+DOCKER-USER  all  --  anywhere             anywhere
+ACCEPT     all  --  anywhere             anywhere             match-set docker-ext-bridges-v4 dst ctstate RELATED,ESTABLISHED
+DOCKER-ISOLATION-STAGE-1  all  --  anywhere             anywhere
+DOCKER     all  --  anywhere             anywhere             match-set docker-ext-bridges-v4 dst
+ACCEPT     all  --  anywhere             anywhere
+
+Chain OUTPUT (policy ACCEPT)
+target     prot opt source               destination
+
+Chain DOCKER (1 references)
+target     prot opt source               destination
+DROP       all  --  anywhere             anywhere
+
+Chain DOCKER-ISOLATION-STAGE-1 (1 references)
+target     prot opt source               destination
+DOCKER-ISOLATION-STAGE-2  all  --  anywhere             anywhere
+
+Chain DOCKER-ISOLATION-STAGE-2 (1 references)
+target     prot opt source               destination
+DROP       all  --  anywhere             anywhere
+
+Chain DOCKER-USER (1 references)
+target     prot opt source               destination
+RETURN     all  --  anywhere             anywhere
+b) documentation de la commandes:
+
+c) validation de son implémentation :
+nmap -p- ipDuVPS (vérification des ports ouvert)
+
+- [✅] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+a) ce qui est réalisé:
+sudo apt update
+sudo apt install fail2ban -y
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+sudo nano /etc/fail2ban/jail.local
+bantime = 3h
+maxretry = 3
+enabled = true
+sauver le fichier
+sudo systemctl restart fail2ban
 
 b) documentation de la commandes:
 c) validation de son implémentation :
-- [✅] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-a) ce qui est réalisé:
-b) documentation de la commandes:
-c) validation de son implémentation :
-- [✅] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-a) ce qui est réalisé:
-b) documentation de la commandes:
-c) validation de son implémentation :
+Spamming de mots de passe en ssh
+sudo fail2ban-client status sshd
 
 
 ## 2. Mise en place de l'authentification SSH par clé
