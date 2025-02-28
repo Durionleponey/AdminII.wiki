@@ -1,122 +1,167 @@
-# WIP
-
 # TP3 : Sécurisation des VPS
+##(utilisation de gpt4o pour la relecture et pour mise en forme)
 
-Noms des auteurs : De Henau Dudley; Gendebien Jonas; Clarembaux Robin
-Date de réalisation : février 2025
-## 
-## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
+**Noms des auteurs :**  
+- De Henau Dudley  
+- Gendebien Jonas  
+- Clarembaux Robin  
+**Date de réalisation :** février 2025  
 
-Dans la TODO list ci-dessous, merci d'indiquer **ce qui est réalisé** et de **documenter les commandes** que vous avez utilisées (NOTE : Attention à ne pas mettre d'informations sensibles tel que des mots de passe si votre Wiki est accessible publiquement!.  
+---
 
-Indiquez également soigneusement, pour chaque point, comment vous avez **validé son implémentation**.
+## 1. Mise en œuvre de la procédure de sécurisation proposée par OVH
 
-- [✅] Mettre à jour le système d'exploitation.
-a) ce qui est réalisé:
-sudo apt update: pour recharger les dernières version des sources.
-sudo apt upgrade: pour mettre à jours
-b) documentation de la commandes:
+Ci-dessous la checklist avec **ce qui est réalisé**, **les commandes utilisées** et **la validation**.
 
-c) validation de son implémentation :
-quand je refais les commandes aucune mise à jour est disponible.
+### 1.1. Mettre à jour le système d’exploitation
+- **a) Réalisé :**  
+  - `sudo apt update`  
+  - `sudo apt upgrade`  
+- **b) Documentation des commandes :**  
+  - `apt update` recharge la liste des paquets disponibles.  
+  - `apt upgrade` installe les mises à jour.  
+- **c) Validation :**  
+  - Relancer `sudo apt update && sudo apt upgrade` ne propose plus de mise à jour.
 
-- [✅] Modifier le port d'écoute SSH par défaut. 
-a) ce qui est réalisé:
-sudo nano /etc/ssh/sshd_config
-enlever le '#' du commentaire de Port et remplacer le nombre par un port autre qui n'est pas utilisé.
-Sauvé, relancer sshd (sudo systemctl restart sshd)
-b) documentation de la commandes:
-c) validation de son implémentation : 
-quand on est loggé sudo ss -ptnlu. regarder le port d'écoute de sshd j'utilise sudo pour afficher les nom de service
+---
 
-quand on est hors de la machine nmap -p- adresse ip. Le '-p-' sert à scanner tout les ports de la machine.
+### 1.2. Modifier le port d’écoute SSH par défaut
+- **a) Réalisé :**  
+  - Éditer le fichier `/etc/ssh/sshd_config`  
+    - Décommenter la ligne `#Port 22` et remplacer `22` par un autre port libre.  
+  - `sudo systemctl restart sshd`  
+- **b) Documentation des commandes :**  
+  - `sudo nano /etc/ssh/sshd_config`  
+  - `sudo systemctl restart sshd`  
+- **c) Validation :**  
+  - Sur la machine : `sudo ss -ptnlu` (vérifie le port d’écoute de sshd).  
+  - Hors de la machine : `nmap -p- <ip_du_vps>` (vérifie les ports ouverts).
 
-- [✅] Créer un utilisateur avec des droits restreints
-a) ce qui est réalisé:
-sudo adduser normal
-configuration des mdp ect
-sudo usermod -aG docker normal
-b) documentation de la commandes:
-c) validation de son implémentation :
+---
 
-groups normal
-cat /etc/passwd
-lire le nouvel utilisateur ou essayer de se connecter en ssh
-- [✅] Désactiver l'accès SSH de l'utilisateur ```root```
-a) ce qui est réalisé:
-sudo nano /etc/ssh/sshd_config
-modification deu PermitRootLogin en no
-restart du service
-b) documentation de la commandes:
-c) validation de son implémentation 
-- [✅] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-a) ce qui est réalisé:
-sudo apt-get install iptables (pour voit si le part feu est installer et à jour)
-sudo iptables -A INPUT -i lo -j ACCEPT (lo = loopback accepte les communications en interne)
-sudo -s iptables-save -c (sauvegardé les modifs)
+### 1.3. Créer un utilisateur avec des droits restreints
+- **a) Réalisé :**  
+  - `sudo adduser normal`  
+  - Configuration du mot de passe.  
+  - `sudo usermod -aG docker normal` (exemple pour l’ajouter au groupe Docker).  
+- **b) Documentation des commandes :**  
+  - `adduser <nom_utilisateur>` crée l’utilisateur et demande un mot de passe.  
+  - `usermod -aG <groupe> <utilisateur>` ajoute l’utilisateur à un groupe.  
+- **c) Validation :**  
+  - `groups normal` pour vérifier son appartenance aux groupes.  
+  - `cat /etc/passwd` pour vérifier sa présence.  
+  - Test de connexion SSH avec l’utilisateur.
 
-Chain INPUT (policy ACCEPT)
-target     prot opt source               destination
-ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:http
-ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:49947
+---
 
-Chain FORWARD (policy DROP)
-target     prot opt source               destination
-DOCKER-USER  all  --  anywhere             anywhere
-ACCEPT     all  --  anywhere             anywhere             match-set docker-ext-bridges-v4 dst ctstate RELATED,ESTABLISHED
-DOCKER-ISOLATION-STAGE-1  all  --  anywhere             anywhere
-DOCKER     all  --  anywhere             anywhere             match-set docker-ext-bridges-v4 dst
-ACCEPT     all  --  anywhere             anywhere
+### 1.4. Désactiver l’accès SSH de l’utilisateur root
+- **a) Réalisé :**  
+  - Dans `/etc/ssh/sshd_config`, définir `PermitRootLogin no`.  
+  - `sudo systemctl restart sshd`.  
+- **b) Documentation des commandes :**  
+  - Idem que précédemment (édition du fichier + restart du service).  
+- **c) Validation :**  
+  - Tentative de connexion SSH en root → doit être refusée.
 
-Chain OUTPUT (policy ACCEPT)
-target     prot opt source               destination
+---
 
-Chain DOCKER (1 references)
-target     prot opt source               destination
-DROP       all  --  anywhere             anywhere
+### 1.5. Configurer le pare-feu
+- **a) Réalisé :**  
+  - `sudo apt-get install iptables` (si besoin).  
+  - Exemple de règles :
+    ```bash
+    sudo iptables -A INPUT -i lo -j ACCEPT            # Loopback
+    sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT  # HTTP
+    sudo iptables -A INPUT -p tcp --dport 49947 -j ACCEPT
+    # Ajouter ici la règle pour votre port SSH custom (ex. 2222) :
+    # sudo iptables -A INPUT -p tcp --dport 2222 -j ACCEPT
 
-Chain DOCKER-ISOLATION-STAGE-1 (1 references)
-target     prot opt source               destination
-DOCKER-ISOLATION-STAGE-2  all  --  anywhere             anywhere
+    # Politique par défaut (au besoin) :
+    # sudo iptables -P INPUT DROP
+    # sudo iptables -P FORWARD DROP
+    # sudo iptables -P OUTPUT ACCEPT
 
-Chain DOCKER-ISOLATION-STAGE-2 (1 references)
-target     prot opt source               destination
-DROP       all  --  anywhere             anywhere
+    sudo iptables-save > /etc/iptables/rules.v4  # Sauvegarde des règles
+    ```
+- **b) Documentation des commandes :**  
+  - `iptables -A INPUT -p tcp --dport <port> -j ACCEPT` autorise l’accès au port spécifié.  
+  - `iptables-save > /etc/iptables/rules.v4` sauvegarde la configuration.  
+- **c) Validation :**  
+  - `nmap -p- <ip_du_vps>` pour vérifier les ports réellement ouverts.
 
-Chain DOCKER-USER (1 references)
-target     prot opt source               destination
-RETURN     all  --  anywhere             anywhere
-b) documentation de la commandes:
+---
 
-c) validation de son implémentation :
-nmap -p- ipDuVPS (vérification des ports ouvert)
+### 1.6. Installer Fail2ban
+- **a) Réalisé :**  
+  - `sudo apt update`  
+  - `sudo apt install fail2ban -y`  
+  - `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`  
+  - Éditer `/etc/fail2ban/jail.local` :
+    ```
+    bantime = 3h
+    maxretry = 3
+    [sshd]
+    enabled = true
+    ```
+  - `sudo systemctl restart fail2ban`  
+- **b) Documentation des commandes :**  
+  - `fail2ban-client status` pour voir l’état global.  
+  - `fail2ban-client status sshd` pour voir les IP bannies, etc.  
+- **c) Validation :**  
+  - Faire plusieurs tentatives de connexion SSH incorrectes.  
+  - Vérifier `fail2ban-client status sshd`.
 
-- [✅] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-a) ce qui est réalisé:
-sudo apt update
-sudo apt install fail2ban -y
-sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
-sudo nano /etc/fail2ban/jail.local
-bantime = 3h
-maxretry = 3
-enabled = true
-sauver le fichier
-sudo systemctl restart fail2ban
-
-b) documentation de la commandes:
-c) validation de son implémentation :
-Spamming de mots de passe en ssh
-sudo fail2ban-client status sshd
+---
 
 
-## 2. Mise en place de l'authentification SSH par clé
 
-Indiquez si cette étape est mise en place, et documentez vos commandes.  
+## 2. Mise en place de l’authentification SSH par clé
 
-création du dossier .ssh (mkdir .ssh)
-ssh-keygen -t ed25519 -a 100
+### 2.1. Génération et installation de la clé
+
+- **a) Réalisé :**  
+  - Création du dossier :  
+    ```bash
+    mkdir ~/.ssh
+    chmod 700 ~/.ssh
+    ```
+  - Génération de la clé :  
+    ```bash
+    ssh-keygen -t ed25519 -a 100
+    ```
+    (Accepter les chemins par défaut ou spécifier un chemin personnalisé)
+  - Ajout de la clé publique dans `~/.ssh/authorized_keys` :  
+    ```bash
+    cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+    chmod 600 ~/.ssh/authorized_keys
+    ```
+
+- **b) Documentation des commandes :**  
+  - `ssh-keygen -t ed25519 -a 100` crée une paire de clés (publique/privée) plus sécurisée.  
+  - `cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys` ajoute la clé publique au fichier d’autorisation.  
+
+- **c) Validation :**  
+  - Tester la connexion SSH :  
+    ```bash
+    ssh -i ~/.ssh/id_ed25519 <user>@<ip_du_vps> -p <port_ssh>
+    ```
+  - Connexion réussie sans demande de mot de passe (si le mot de passe est désactivé et la clé configurée).
+
+### 2.2. Désactivation de l’authentification par mot de passe (optionnel)
+
+- **a) Réalisé :**  
+  - Dans `/etc/ssh/sshd_config`, passer `PasswordAuthentication no`.  
+  - `sudo systemctl restart sshd`.
+
+- **b) Documentation des commandes :**  
+  - `nano /etc/ssh/sshd_config`  
+  - `sudo systemctl restart sshd`  
+
+- **c) Validation :**  
+  - Nouvelle tentative de connexion SSH : seule l’authentification par clé doit fonctionner.  
 
 ## 3.  Prise en main du VPS
 
-Indiquez sur quel VPS un site web a été déployé. 
+Un site web consacré à Crash Bandicoot est déployé sur `https://vps-1c1ad1e4.vps.ovh.net/` au moyen de Docker.
+
 
