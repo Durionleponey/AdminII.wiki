@@ -112,6 +112,10 @@ sudo fail2ban-client status sshd
 ## 2. Mise en place de l'authentification SSH par clé
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
+
+création du dossier .ssh (mkdir .ssh)
+ssh-keygen -t ed25519 -a 100
+
 ## 3.  Prise en main du VPS
 
 Indiquez sur quel VPS un site web a été déployé. 
