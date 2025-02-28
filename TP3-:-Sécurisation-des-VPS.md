@@ -162,6 +162,6 @@ Ci-dessous la checklist avec **ce qui est réalisé**, **les commandes utilisée
 
 ## 3.  Prise en main du VPS
 
-Un site web consacré à Crash Bandicoot est déployé sur `https://vps-1c1ad1e4.vps.ovh.net/` au moyen de Docker.
+Un site web consacré à Crash Bandicoot est déployé sur `http://vps-1c1ad1e4.vps.ovh.net/` au moyen de Docker.
 
 
