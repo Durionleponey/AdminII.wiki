@@ -1,5 +1,5 @@
 
-## (utilisation de gpt4o pour la relecture et pour mise en forme)
+## (utilisation de gpt4o pour la relecture et pour la mise en forme)
 
 **Noms des auteurs :**  
 - De Henau Dudley  
