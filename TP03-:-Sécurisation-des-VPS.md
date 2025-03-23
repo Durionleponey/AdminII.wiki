@@ -46,10 +46,12 @@ Ci-dessous la checklist avec **ce qui est réalisé**, **les commandes utilisée
   - `sudo usermod -aG docker normal` (exemple pour l’ajouter au groupe Docker).  
 - **b) Documentation des commandes :**  
   - `adduser <nom_utilisateur>` crée l’utilisateur et demande un mot de passe.  
+  - 'sudo addgroup <mon_groupe>' crée un groupe sans créer d'utilisateur.
   - `usermod -aG <groupe> <utilisateur>` ajoute l’utilisateur à un groupe.  
 - **c) Validation :**  
   - `groups normal` pour vérifier son appartenance aux groupes.  
-  - `cat /etc/passwd` pour vérifier sa présence.  
+  - `cat /etc/passwd` pour vérifier sa présence.
+  - `cat /etc/group` pour vérifier sa présence.
   - Test de connexion SSH avec l’utilisateur.
 
 ---
