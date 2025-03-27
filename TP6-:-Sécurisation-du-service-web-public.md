@@ -8,7 +8,7 @@ Date de réalisation : 27/03/25
 
 # 2. Sécurisation serveur
 
-Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
+Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 # 3. Sécurisation des données
 
