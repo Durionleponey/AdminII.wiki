@@ -4,6 +4,7 @@
 ## 1. 📚 Documentation Générale
 - [TP01 : Prise en main](https://github.com/dudleydehenau/AdminII/wiki/TP01-:-Prise-en-main)
 - [TP03 : Sécurisation VPS](https://github.com/dudleydehenau/AdminII/wiki/TP03-:-S%C3%A9curisation-des-VPS)
+- [TP06 : Sécurisation VPS](https://github.com/dudleydehenau/AdminII/wiki/TP06-:-S%C3%A9curisation-du-service-web-public)
 
 ## 2. 🛠️ Configuration
 - [name](link)
