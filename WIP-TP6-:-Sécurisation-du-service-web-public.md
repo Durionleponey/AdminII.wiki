@@ -1,14 +1,16 @@
 
-
 Noms des auteurs : 
 De Henau Dudley
 Gendebien Jonas
 Clarembaux Robin
 Date de réalisation : 27/03/25
 
-# 2. Sécurisation serveur
+## 2. Sécurisation du serveur
 
-Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
+Le serveur est conteneurisé avec Docker, chaque service (Nginx, PHP, MariaDB) est isolé.  
+Seuls les ports nécessaires sont exposés (80 pour HTTP).  
+Les connexions à la base de données se font uniquement en interne.  
+Il manque le certificat SSL, ici le trafic http est visible par tout le monde.  
 
 # 3. Sécurisation des données
 
