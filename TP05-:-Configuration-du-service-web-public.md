@@ -1,4 +1,3 @@
-Voici le texte corrigé tout en conservant les éléments fournis :
 
 # TP5 : Configuration du service web public
 
