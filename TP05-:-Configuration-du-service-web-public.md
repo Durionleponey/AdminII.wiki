@@ -1,10 +1,13 @@
+Voici le texte corrigé tout en conservant les éléments fournis :
+
 # TP5 : Configuration du service web public
 
-# 1. Configuration de base d'un serveur web
+## 1. Configuration de base d'un serveur web
 
-Documentation de la première version de ma configuration Web avec : 
+Documentation de la première version de ma configuration Web avec :
 - La première configuration de notre Nginx était la suivante. 
-```
+
+```nginx
 user nginx;
 worker_processes auto;
 
@@ -66,31 +69,29 @@ http {
 }
 ```
 
-La configuration est valider par l'outils de test Nginx. 
+La configuration est validée par l'outil de test Nginx. 
 
 ![image](https://github.com/user-attachments/assets/4c5ededa-8ee0-474c-87d8-66cf2034838e)
 
-- le Virtual Hosting est fonctionnel. En utilisant les différents nom de domaine, on est bien rediriger vers les différents sites. 
+- Le Virtual Hosting est fonctionnel. En utilisant les différents noms de domaine, on est bien redirigé vers les différents sites.
 
 ![image](https://github.com/user-attachments/assets/f1a626b5-d2e9-4cb9-ab03-7c6b964c5a81)
 
 ![image](https://github.com/user-attachments/assets/632ee350-5a6a-464b-9e5a-836dedafd660)
 
-- Et pour les logs, il suffit de rajouter ceci au fichier de configuration nginx. 
+- Pour les logs, il suffit de rajouter ceci au fichier de configuration Nginx.
 
 ![image](https://github.com/user-attachments/assets/2c9dac7d-e8d9-4600-9f7f-177b684b80df)
 
-Et cela fonctionne et on a accès au logs depuis la commande ```docker logs <container>```
+Et cela fonctionne, on a accès aux logs depuis la commande ```docker logs <container>```.
 
 ![image](https://github.com/user-attachments/assets/8123b448-9454-4a7e-8e45-d75e024e5b4c)
   
-# 2. Site web dynamique
+## 2. Site web dynamique
 
+- Pour la mise en place du site web, il a fallu préciser la page PHP dans la configuration Nginx.
 
-
-- Pour la mise en place du site web, il a fallu précisé la page PHP dans la configuration nginx.
-
-```
+```nginx
 server {
         server_name www.l2-6.ephec-ti.be;
 
@@ -105,11 +106,12 @@ server {
         location /.well-known/acme-challenge/ {
             root /var/www/html;
         }
+}
 ```
 
-Et creer les mêmes répertoire pour le PHP et un container destiné à la base de donnée. Pour plus de sécurité, nous avons utilisé des .env pour garder nos donnée sensible privé. Nous avons aussi limité le nombre de ports à ouvrir en utilisant des networks docker. Qui réduis aussi le nombre de faille d'entrée possible. Voici le docker compose : 
+Et créer les mêmes répertoires pour le PHP ainsi qu'un conteneur destiné à la base de données. Pour plus de sécurité, nous avons utilisé des fichiers `.env` pour garder nos données sensibles privées. Nous avons aussi limité le nombre de ports à ouvrir en utilisant des réseaux Docker, ce qui réduit également le nombre de failles d'entrée possibles. Voici le fichier `docker-compose.yml` : 
 
-´´´
+```yaml
 services:
   nginx:
     image: nginx:latest
@@ -145,8 +147,6 @@ services:
       - db-data:/var/lib/mysql
       - ./woodytoys.sql:/docker-entrypoint-initdb.d/woodytoys.sql
       - ./my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
-#    ports:
-#      - "3306:3306"
     env_file:
       - env/root.env
       - env/db.env
@@ -163,10 +163,11 @@ networks:
 volumes:
   db-data:
   letsencrypt:
-´´´
-Et nous ajoutons une fichier products.php pour afficher notre page dynamique : 
-
 ```
+
+Et nous ajoutons un fichier `products.php` pour afficher notre page dynamique : 
+
+```php
 <html>
 <style>
    table,
@@ -194,7 +195,7 @@ $dbpass = getenv('MARIADB_PASSWORD');
 $dbhost = getenv('MARIADB_HOST');
 // Connexion à la base de données
 $connect = mysqli_connect($dbhost, $dbuser, $dbpass, $dbname) 
-    or die("Unable to connect to '$dbhost'");
+    or die("Impossible de se connecter à '$dbhost'");
 
 // Requête pour récupérer les produits
 $result = mysqli_query($connect, "SELECT id, product_name, product_price FROM products");
@@ -221,11 +222,12 @@ while ($row = mysqli_fetch_array($result)) {
 </html>
 ```
 
-  
-- Pour vérifier que ceci fonctionne, on se rend sur la page web fraichement crée. 
+- Pour vérifier que cela fonctionne, on se rend sur la page web fraîchement créée. 
 
 ![image](https://github.com/user-attachments/assets/ffecdf25-5435-4536-ba9c-b30e9f564385)
   
+Et par acquis de confiance, on vérifie la communication avec le conteneur PHP : 
 
+![image](https://github.com/user-attachments/assets/25323d24-358b-41d0-915a-3340781e1132)
 
-
+Ce qui fonctionne parfaitement.
