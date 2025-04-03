@@ -130,38 +130,5 @@ Et maintenant, le curl fonctionne.
 
 </details>
 
-<details>
-  <summary><h2>3. Construire des images</h2></summary>
 
-<details>
-  <summary><h3>3.1. Figer un container </h3></summary>
 
-</details>
-
-<details>
-  <summary><h3>3.2. Créer une image sur base d'un Dockerfile</h3></summary>
-
-</details>
-
-</details>
-
-<details>
-  <summary><h2>4. Exercices récapitulatifs</h2></summary>
-
-<details>
-  <summary><h3>4.1. Démarrer un serveur Web Apache</h3></summary>
-
-</details>
-
-<details>
-  <summary><h3>4.2. Lancer un résolveur Bind dans un container Docker</h3></summary>
-
-1. Quelle configuration avez-vous effectuée au niveau des ports ? 
-2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
-
-</details>
-
-<details>
-  <summary><h3>4.3. Container avec script Python</h3></summary>
-
-</details>
