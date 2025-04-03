@@ -76,9 +76,7 @@ La configuration est valider par l'outils de test Nginx.
 
 ![image](https://github.com/user-attachments/assets/632ee350-5a6a-464b-9e5a-836dedafd660)
 
-- la configuration des logs. 
-
-Et pour les logs, il suffit de rajouter ceci au fichier de configuration nginx. 
+- Et pour les logs, il suffit de rajouter ceci au fichier de configuration nginx. 
 
 ![image](https://github.com/user-attachments/assets/2c9dac7d-e8d9-4600-9f7f-177b684b80df)
 
@@ -88,10 +86,146 @@ Et cela fonctionne et on a accès au logs depuis la commande ```docker logs <con
   
 # 2. Site web dynamique
 
-- Documentez la mise en oeuvre de votre site web dynamique.  
-- Rédigez une procédure de validation et les scenarii qu'elle comporte.  
-- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
-- Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+
+
+- Pour la mise en place du site web, il a fallu précisé la page PHP dans la configuration nginx.
+
+```
+server {
+        server_name www.l2-6.ephec-ti.be;
+
+        root /var/www/html/www;
+        index index.html;
+
+        location ~*\.php$ {
+            fastcgi_pass php:9000; 
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        }
+        location /.well-known/acme-challenge/ {
+            root /var/www/html;
+        }
+```
+
+Et creer les mêmes répertoire pour le PHP et un container destiné à la base de donnée. Pour plus de sécurité, nous avons utilisé des .env pour garder nos donnée sensible privé. Nous avons aussi limité le nombre de ports à ouvrir en utilisant des networks docker. Qui réduis aussi le nombre de faille d'entrée possible. Voici le docker compose : 
+
+´´´
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx_web
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - ./www/html:/var/www/html
+      - ./config/nginx.conf:/etc/nginx/nginx.conf
+    networks:
+      - dmz
+
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: php
+    volumes:
+      - ./www/html:/var/www/html
+    networks:
+      - dmz
+      - db_net
+    env_file: 
+      - env/db.env
+
+  mariadb:
+    container_name: mariadb
+    image: mariadb
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./woodytoys.sql:/docker-entrypoint-initdb.d/woodytoys.sql
+      - ./my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+#    ports:
+#      - "3306:3306"
+    env_file:
+      - env/root.env
+      - env/db.env
+    restart: unless-stopped
+    networks:
+      - db_net
+
+networks:
+  db_net:
+    driver: bridge
+  dmz:
+    driver: bridge
+
+volumes:
+  db-data:
+  letsencrypt:
+´´´
+Et nous ajoutons une fichier products.php pour afficher notre page dynamique : 
+
+```
+<html>
+<style>
+   table,
+   th,
+   td {
+     padding: 10px;
+     border: 1px solid black;
+     border-collapse: collapse;
+  }
+</style>
+
+<head>
+<title>Catalogue WoodyToys</title>
+</head>
+
+<body>
+<h1>Catalogue WoodyToys</h1>
+
+<?php
+// Paramètres de connexion à la base de données
+
+$dbname = getenv('MARIADB_DATABASE');
+$dbuser = getenv('MARIADB_USER');
+$dbpass = getenv('MARIADB_PASSWORD');
+$dbhost = getenv('MARIADB_HOST');
+// Connexion à la base de données
+$connect = mysqli_connect($dbhost, $dbuser, $dbpass, $dbname) 
+    or die("Unable to connect to '$dbhost'");
+
+// Requête pour récupérer les produits
+$result = mysqli_query($connect, "SELECT id, product_name, product_price FROM products");
+
+?>
+
+<!-- Tableau pour afficher les produits -->
+<table>
+<tr>
+ <th>Numéro de produit</th>
+ <th>Descriptif</th>
+ <th>Prix</th>
+</tr>
+
+<?php
+// Affichage des produits dans le tableau
+while ($row = mysqli_fetch_array($result)) {
+    printf("<tr><td>%s</td><td>%s</td><td>%s</td></tr>", $row[0], $row[1], $row[2]);
+}
+?>
+
+</table>
+</body>
+</html>
+```
+
+  
+- Pour vérifier que ceci fonctionne, on se rend sur la page web fraichement crée. 
+
+![image](https://github.com/user-attachments/assets/ffecdf25-5435-4536-ba9c-b30e9f564385)
+  
 
 
 
