@@ -110,9 +110,21 @@ Pour avoir un container qui reste actif même sans interaction avec celui-ci, no
 <details>
   <summary><h3> 2.3. Faire tourner un service dans un container</h3></summary>
 
+Dans un premier temps, j'exécute ceci ```docker run -d --name=mon-serveur-web nginx```.
 
+Je ne peux pas accéder à mon site en exécuter un ```curl http://localhost```
 
-- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+![Capture d’écran du 2025-04-03 19-34-39](https://github.com/user-attachments/assets/c8b07945-db9c-43fd-8fff-99a3f4e9a119)
+
+Depuis le docker ps, on peux voir que le port 80 est utilisé mais qu'on ne peux pas y accèder depuis l'extérieur.
+
+Si maintenant je précise les ports dans la commande docker run (```docker run -d -p 81:80 --name=mon-serveur-web nginx```) je peux maintenant accèder à la page. 
+
+![Capture d’écran du 2025-04-03 19-39-41](https://github.com/user-attachments/assets/865d1555-f93d-4e14-8b69-e43b5c274872)
+
+Et maintenant, le curl fonctionne. 
+
+![Capture d’écran du 2025-04-03 19-37-12](https://github.com/user-attachments/assets/677791f5-e335-423d-9ca0-02f1e6201117)
 
 </details>
 
