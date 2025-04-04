@@ -75,13 +75,13 @@ La récursion est interdite car le rôle d'un serveur authoritaire est uniqement
 
 Non, il n'est pas nécessaire de configurer une zone inverse pour le sous domaine car ce genre de choses est pour la plupart du temps géré par l'entité contrôlant le bloc IP.
 
-Une fois le named.conf correctement modifé ainsi que le l2-6.zone ajouté nous avons ceci 
-![dig_2_google](https://github.com/user-attachments/assets/22a641b4-a804-4d45-b612-8f1ea1339e91)
-comme réonse:
+Une fois le named.conf est correctement modifé ainsi que le l2-6.zone ajouté nous avons ceci comme réonse:
 - dig google:
-![dig_2_google](https://github.com/user-attachments/assets/22a641b4-a804-4d45-b612-8f1ea1339e91)
+![dig2-google](https://github.com/user-attachments/assets/67d53ed2-032c-4a7a-ab71-8243f4628984)
+
 - dig de la zone:
-![dig_2_dock](https://github.com/user-attachments/assets/5e0f2b72-a6df-47c0-8d2a-64fbe2677dec)
+![dig2-vps](https://github.com/user-attachments/assets/1fc1f0f8-d176-49a5-ade9-1433bdc6d1e4)
+
 
 
 ## 1.3 Délégation de la zone
