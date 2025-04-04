@@ -92,21 +92,143 @@ ls
 
 ---
 
-## 4. Sécurisation des communications avec HTTPS
+# 4. Sécurisation des communications avec HTTPS
 
-### 4.1. HTTPS via un certificat auto-signé
-- Génération via `openssl req -x509 -newkey rsa:4096 ...`.  
-- Configuration de Nginx pour pointer vers ce certificat.  
-- Le navigateur affiche un avertissement car le certificat n’est pas signé par une CA reconnue.
+---
 
-### 4.2. Obtention d'un certificat Let's Encrypt
-- **Certbot** : `certbot --nginx -d www...`.  
-- **Logs** : `/var/log/letsencrypt/letsencrypt.log` (contient challenges, tokens, conf temporaire).  
-- **Certificat** : stocké dans `/etc/letsencrypt/live/...`. Composé de plusieurs parties (cert, chain, fullchain).  
-- **Validation** : site en HTTPS validé, vHost secondaire (blog...) nécessite son propre certificat ou SAN.
+## 4.1. HTTPS via un certificat auto-signé
 
-### 4.3. Obtention manuelle d'un certificat pour le domaine
-- Génération clé + CSR avec OpenSSL, validation ACME manuelle (HTTP/DNS challenge).  
-- Intégration du certificat au vHost Nginx.  
+### 4.1.1. Génération du certificat auto-signé avec OpenSSL
+
+```bash
+sudo openssl req -x509 -nodes -days 365 \
+  -newkey rsa:4096 \
+  -keyout certificate/nginx-selfsigned.key \
+  -out certificate/nginx-selfsigned.crt
+```
+
+---
+
+{: .question }
+> Que pense votre navigateur du certificat utilisé ? Pourquoi ? Expliquez la problématique qui est ici mise en évidence.
+
+
+Le navigateur affiche un avertissement indiquant que la connexion n’est pas sécurisée.  
+Cela est dû au fait que le certificat est auto-signé, c’est-à-dire qu’il n’a pas été émis par une autorité de certification reconnue.  
+La communication est bien chiffrée, mais le navigateur ne fait pas confiance à l'identité du serveur.
+
+
+---
+
+### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost `www`
+
+Extrait du `nginx.conf` :
+
+```nginx
+events {}
+
+http {
+    # 🔹 Définir le format de log personnalisé
+    log_format log_per_virtualhost '[$host] $remote_addr [$time_local] $status '
+                                   '"$request" $body_bytes_sent';
+
+    # 🔹 Logs globaux (utilisé aussi dans les server blocks)
+    access_log /dev/stdout log_per_virtualhost;
+    error_log /dev/stderr;
+
+    server {
+    if ($host = www.crash.greenvault.eu) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+        listen 80;
+        server_name www.crash.greenvault.eu;
+        return 301 https://$host$request_uri;
+
+
+}
+
+
+
+    server {
+        listen 443 ssl;
+        server_name www.crash.greenvault.eu;
+    ssl_certificate /etc/letsencrypt/live/www.crash.greenvault.eu/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/www.crash.greenvault.eu/privkey.pem; # managed by Certbot
+
+        root /var/www/crash;
+        index index.php index.html;
+
+        access_log /dev/stdout log_per_virtualhost;
+
+        location ~* \.php$ {
+            fastcgi_pass php:9000;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        }
+
+}
+```
+
+![HTTPS auto-signé en fonctionnement](https://github.com/dudleydehenau/AdminII/blob/Robin/Tp06/auto.png)
+![HTTPS auto-signé en fonctionnement](https://github.com/dudleydehenau/AdminII/blob/Robin/Tp06/auto2.png)
+
+---
+
+## 4.2. Obtention d’un certificat Let’s Encrypt pour le site `www`
+
+Certificat généré via certbot :
+
+```bash
+sudo certbot --nginx -d www.crash.greenvault.eu
+```
+
+
+---
+
+{: .question }
+### 1. Examinez les logs dans `/var/log/letsencrypt/letsencrypt.log`
+
+
+---
+
+### 2. Vérifiez votre configuration `nginx` : qu’est-ce qui a changé ?
+
+Nginx a maintenant :
+
+```nginx
+ssl_certificate /etc/letsencrypt/live/www.crash.greenvault.eu/fullchain.pem;
+ssl_certificate_key /etc/letsencrypt/live/www.crash.greenvault.eu/privkey.pem;
+```
+---
+
+### 3. Vérifiez si votre site possède à présent un certificat signé par Let's Encrypt
+
+
+![HTTPS validé par Let's Encrypt](https://github.com/dudleydehenau/AdminII/blob/Robin/Tp06/https.png)
+![HTTPS validé par Let's Encrypt](https://github.com/dudleydehenau/AdminII/blob/Robin/Tp06/https2.png)
+![HTTPS validé par Let's Encrypt](https://github.com/dudleydehenau/AdminII/blob/Robin/Tp06/https3.png)
+
+---
+
+### 4. Examinez le certificat reçu avec OpenSSL
+
+```bash
+openssl x509 -in /etc/letsencrypt/live/www.crash.greenvault.eu/fullchain.pem -text -noout
+```
+---
+
+### 5. Statut HTTPS du second Virtual Host : `test.crash.greenvault.eu`
+
+Si ce vhost n’a pas de certificat, il retournera une erreur HTTPS.
+
+- Ajouter le vhost dans `certbot` :
+  
+```bash
+sudo certbot --nginx -d test.crash.greenvault.eu
+```
+
+
 
 ---
