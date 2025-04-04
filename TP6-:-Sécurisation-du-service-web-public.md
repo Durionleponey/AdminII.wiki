@@ -1,72 +1,56 @@
-[WIP]
+[WIP] utilisation de gtp4o pour la relecture et la correction
 
-Noms des auteurs : 
-De Henau Dudley
-Gendebien Jonas
-Clarembaux Robin
-Date de réalisation : 27/03/25
+
+## Auteurs
+- **De Henau Dudley**  
+- **Gendebien Jonas**  
+- **Clarembaux Robin**  
+**Date de réalisation** : 27/03/25  
+
+---
 
 ## 2. Sécurisation du serveur
+- **Conteneurisation** : Nginx, PHP, MariaDB dans Docker, isolation des services.  
+- **Ports exposés** : uniquement le port 80 (HTTP).  
+- **Accès DB** : uniquement en interne, pas d’exposition directe.  
+- **SSL manquant** : trafic HTTP visible par tout le monde.
 
-Le serveur est conteneurisé avec Docker, chaque service (Nginx, PHP, MariaDB) est isolé.  
-Seuls les ports nécessaires sont exposés (80 pour HTTP).  
-Les connexions à la base de données se font uniquement en interne.  
-Il manque le certificat SSL, ici le trafic http est visible par tout le monde.  
+---
 
-# 3. Sécurisation des données
+## 3. Sécurisation des données
 
-## 3.1. Isolation de la base de données
+### 3.1. Isolation de la base de données
+- Base de données déplacée dans un réseau Docker privé, port DB non exposé.  
+- **Procédure de validation** : vérifier via `docker network inspect` que la DB n’écoute pas sur l’hôte.  
 
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
-- Etablissez une procédure de validation de l'isolation de la base de données.  
+### 3.2. Configuration d'un utilisateur non privilégié
+- Création d’un compte MySQL avec droits limités (pas de DROP/ALTER).  
+- **Procédure de validation** : tester une requête dangereuse (ex: DROP) depuis l’app → refus.  
 
-## 3.2. Configuration d'un utilisateur non privilégié
+### 3.3. Backup de la DB
+- **Procédure** : utilisation de `mysqldump`, stockage dans un volume ou un script `cron`.  
+- **Bonus** : automate (script + crontab).  
 
-- Documentez les modifications effectuées
-- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
-## 3.3.  Backup de la DB
+### 3.4. Logs de la DB
+- Logs disponibles dans `/var/lib/mysql/` ou via `docker logs <container_DB>`.
 
-- Documentez la procédure de backup de votre base de données. 
-- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
+---
 
-## 3.4. Logs de la DB
+## 4. Sécurisation des communications avec HTTPS
 
-- Documentez brièvement comment accéder aux logs de la DB. 
+### 4.1. HTTPS via un certificat auto-signé
+- Génération via `openssl req -x509 -newkey rsa:4096 ...`.  
+- Configuration de Nginx pour pointer vers ce certificat.  
+- Le navigateur affiche un avertissement car le certificat n’est pas signé par une CA reconnue.
 
-# 4. Sécurisation des communications avec HTTPS
+### 4.2. Obtention d'un certificat Let's Encrypt
+- **Certbot** : `certbot --nginx -d www...`.  
+- **Logs** : `/var/log/letsencrypt/letsencrypt.log` (contient challenges, tokens, conf temporaire).  
+- **Certificat** : stocké dans `/etc/letsencrypt/live/...`. Composé de plusieurs parties (cert, chain, fullchain).  
+- **Validation** : site en HTTPS validé, vHost secondaire (blog...) nécessite son propre certificat ou SAN.
 
-## 4.1. HTTPS via un certificat auto-signé
+### 4.3. Obtention manuelle d'un certificat pour le domaine
+- Génération clé + CSR avec OpenSSL, validation ACME manuelle (HTTP/DNS challenge).  
+- Intégration du certificat au vHost Nginx.  
 
-### 4.1.1. Génération du certificat auto-signé avec OpenSSL
-
- - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
-
-{: .question }
->Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
-
-### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
-
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
-
-
-## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
-
-Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
-
-{: .question}
->1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
-	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
-	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
-	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
-	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
-	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
->2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
->3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
->4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
->5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
-
-
-
-## 4.3.  Obtention manuelle d'un certificat pour le domaine
-
-Si vous a
+---
