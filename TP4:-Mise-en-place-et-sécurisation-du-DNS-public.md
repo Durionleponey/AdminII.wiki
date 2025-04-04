@@ -91,7 +91,8 @@ ns1.l2-6 IN    A     54.36.180.56
 
 ## 1.4 Validation du serveur autoritaire
 Screenshot zonemaster : 
-![zonemaster](https://github.com/user-attachments/assets/3e0887ae-00e0-445c-97d8-c807be13cfd5)
+![zonemaster](https://github.com/user-attachments/assets/e0aa3f28-de9d-49b7-a3d7-831827d91d91)
+
 
 # 2. Sécurisation DNSSEC
 ## 2.1 Génération des clés et signature de la zone
