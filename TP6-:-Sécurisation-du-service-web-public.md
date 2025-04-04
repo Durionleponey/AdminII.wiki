@@ -17,22 +17,6 @@
 
 ---
 
-## 3. Sécurisation des données
-
-### 3.1. Isolation de la base de données
-- Base de données déplacée dans un réseau Docker privé, port DB non exposé.  
-- **Procédure de validation** : vérifier via `docker network inspect` que la DB n’écoute pas sur l’hôte.  
-
-### 3.2. Configuration d'un utilisateur non privilégié
-- Création d’un compte MySQL avec droits limités (pas de DROP/ALTER).  
-- **Procédure de validation** : tester une requête dangereuse (ex: DROP) depuis l’app → refus.  
-
-### 3.3. Backup de la DB
-- **Procédure** : utilisation de `mysqldump`, stockage dans un volume ou un script `cron`.  
-- **Bonus** : automate (script + crontab).  
-
-### 3.4. Logs de la DB
-- Logs disponibles dans `/var/lib/mysql/` ou via `docker logs <container_DB>`.
 
 ---
 
