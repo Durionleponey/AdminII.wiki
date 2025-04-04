@@ -137,5 +137,20 @@ zone "l2-6.ephec-ti.be." {
 };
 ```
 ## 2.2 Validation de la clé publique via la zone parent
+La commande suivante permet d'obtenir un RR DS au départ de la clé DNSSEC publique:
+docker exec dns dnssec-dsfromkey /etc/bind/K<your-zone>.ephec-ti.be.+<alg>+<ksk-keyid>.key
+
+Et voici le record DS crée à partir de la clef KSK : 
+l2-6.ephec-ti.be. IN DS 41632 13 2 E8A228D65C508DC74378E80AA6A4C57E05A64503BE2C9AD5E6843ADD93C719A4
 ## 2.3 Tester la sécurisation d'une zone DNS
+Puisque le RR DS dans la zone parent n'est pas encore validé tous les checks ne sont pas vert:
+Verisignlabs : 
+![verisign](https://github.com/user-attachments/assets/bfaa7dad-cebe-4a78-b06c-5d8de833b774)
+
+delv : 
+![delv](https://github.com/user-attachments/assets/1e2a8778-6e0a-4b46-a16f-7c9ceb6c2e17)
+
+
 ## 2.4 Configurer un résolveur pour valider le DNSSEC
+
+L'instruction Bind permettant de controler la validation dans un resolveur est _dnssec-validation_ (souvent mis en _auto_ ou _yes_)
