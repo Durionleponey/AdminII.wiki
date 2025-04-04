@@ -17,7 +17,7 @@
 
 ---
 
-# 3. Sécurisation des données
+## 3. Sécurisation des données
 
 ## 3.1. Isolation de la base de données
 
