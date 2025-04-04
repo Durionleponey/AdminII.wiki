@@ -37,8 +37,6 @@ options {
 zone "l2-6.ephec-ti.be." {
   type master;
   file "/etc/bind/l2-6.zone.signed";
-  inline-signing yes;
-  dnssec-policy default;
   allow-transfer {
     none;
   };
@@ -75,11 +73,69 @@ zone "l2-6.ephec-ti.be." {
 
 La récursion est interdite car le rôle d'un serveur authoritaire est uniqement de répondre à des questions par rapport à la zone qu'il gère. On ne veut pas qu'il puisse intéroger d'autres vps.
 
-Non, il n'est pas nécessaire de configurer une zone inverse pour le sous domaine car ce genre de choses est pour la plupart du temps géré par l'entité contrôlant le bloc IP
+Non, il n'est pas nécessaire de configurer une zone inverse pour le sous domaine car ce genre de choses est pour la plupart du temps géré par l'entité contrôlant le bloc IP.
+
+Une fois le named.conf correctement modifé ainsi que le l2-6.zone ajouté nous avons ceci 
+![dig_2_google](https://github.com/user-attachments/assets/22a641b4-a804-4d45-b612-8f1ea1339e91)
+comme réonse:
+- dig google:
+![dig_2_google](https://github.com/user-attachments/assets/22a641b4-a804-4d45-b612-8f1ea1339e91)
+- dig de la zone:
+![dig_2_dock](https://github.com/user-attachments/assets/5e0f2b72-a6df-47c0-8d2a-64fbe2677dec)
+
+
 ## 1.3 Délégation de la zone
+Voici les ressources record que nous avons envoyés : 
+l2-6    IN    NS    ns1.l2-6.ephec-ti.be. 
+ns1.l2-6 IN    A     54.36.180.56
+
 ## 1.4 Validation du serveur autoritaire
+Screenshot zonemaster : 
+![zonemaster](https://github.com/user-attachments/assets/3e0887ae-00e0-445c-97d8-c807be13cfd5)
+
 # 2. Sécurisation DNSSEC
 ## 2.1 Génération des clés et signature de la zone
+voici le named.conf modifié pour s'assurer que les RR ne sont pas modifié et bien provenant de la zone indiquée : 
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-6.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l2-6.zone.signed";
+  inline-signing yes;
+  dnssec-policy default;
+  allow-transfer {
+    none;
+  };
+};
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-6.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l2-6.zone.signed";
+  **inline-signing yes;**
+  **dnssec-policy default;**
+  allow-transfer {
+    none;
+  };
+};
+```
 ## 2.2 Validation de la clé publique via la zone parent
 ## 2.3 Tester la sécurisation d'une zone DNS
 ## 2.4 Configurer un résolveur pour valider le DNSSEC
