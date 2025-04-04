@@ -4,6 +4,7 @@
 ## 1. 📚 Documentation Générale
 - [TP01 : Prise en main](https://github.com/dudleydehenau/AdminII/wiki/TP01-:-Prise-en-main)
 - [TP03 : Sécurisation VPS](https://github.com/dudleydehenau/AdminII/wiki/TP03-:-S%C3%A9curisation-des-VPS)
+- [TP04 : Mise en place et sécurisation du DNS public](https://github.com/dudleydehenau/AdminII/wiki/TP4:-Mise-en-place-et-s%C3%A9curisation-du-DNS-public)
 - [TP05 : Configuration Service Web Public](https://github.com/dudleydehenau/AdminII/wiki/TP05-:-Configuration-du-service-web-public)
 - [TP06 : Sécurisation du service web public](https://github.com/dudleydehenau/AdminII/wiki/TP6-:-S%C3%A9curisation-du-service-web-public)
 
