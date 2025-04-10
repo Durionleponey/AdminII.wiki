@@ -121,19 +121,28 @@ Les boîtes mail utilisent le format Maildir, qui stocke les mails dans des doss
 
 ### Réponses aux questions
 
-- Indiquez et analyser les ports ouverts pour le chiffrement du mail
-- Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
-	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
-	- Même question pour la réception.  
+	- Pour l'envoi, quel est le numéro de port utilisé est le 465 et on est sur du TLS implicite (reconnaisable à la présence de Client Hello et au port utilisé)
+![image](https://github.com/user-attachments/assets/48d4f972-be51-4dd0-9cf0-d25c9121fa0b)
 
-### Bonus
-Documentez les éventuels bonus mis en place.  
+
+	- Pour la réception, le port utilisé est le 993 et on est sur du TLS implicite. 
+
+![image](https://github.com/user-attachments/assets/1bc905ae-ca68-47ba-af09-2d63d10e7611)
 
 ## 2.2.  Authentification du domaine 
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
-Documentez et commentez le résultat MXToolbox de cette étape.  
+![image](https://github.com/user-attachments/assets/034a20c4-403e-4a66-8b61-8c21b007c076)
+Tout est OK, record A fonctionnel.
+
+![image](https://github.com/user-attachments/assets/ccdf8bb3-6d8e-4bb3-a5b1-5abe2e3dc48f)
+Tout est OK, record MX fonctionnel. 
+
+![image](https://github.com/user-attachments/assets/1a265236-a1d1-41d5-ad1b-e57914bc2d77)
+Tout est OK, pas de Dmarc trouver mais nous ne l'avons pas encore configurer.
+
+
 ### 2.2.2. SPF
 
 - Documentez et commentez le résultat MXToolbox de cette étape.  
