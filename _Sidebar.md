@@ -7,6 +7,7 @@
 - [TP04 : Mise en place et sécurisation du DNS public](https://github.com/dudleydehenau/AdminII/wiki/TP4:-Mise-en-place-et-s%C3%A9curisation-du-DNS-public)
 - [TP05 : Configuration Service Web Public](https://github.com/dudleydehenau/AdminII/wiki/TP05-:-Configuration-du-service-web-public)
 - [TP06 : Sécurisation du service web public](https://github.com/dudleydehenau/AdminII/wiki/TP6-:-S%C3%A9curisation-du-service-web-public)
+- [TP07 : Sécurisation du service mail](https://github.com/dudleydehenau/AdminII/wiki/TP07-:-S%C3%A9curisation-Service-Mail)
 
 ## 2. 🛠️ Configuration
 - [name](link)
