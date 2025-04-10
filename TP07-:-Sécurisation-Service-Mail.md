@@ -145,26 +145,58 @@ Tout est OK, pas de Dmarc trouver mais nous ne l'avons pas encore configurer.
 
 ### 2.2.2. SPF
 
-- Documentez et commentez le résultat MXToolbox de cette étape.  
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+Pour configurer le SPF, il suffit de rajouter une ligne dans notre zone DNS : 
+```@    IN    TXT    "v=spf1 mx -all"```
+
+
+Je tente un envoie vers Gmail, il est bien reçu mais il apprait dans les spam : 
+
+![image](https://github.com/user-attachments/assets/7c1d31f0-6be4-4822-818d-62b65476843b)
+
+A partir d'ici, on devrait voir que le SPF fonctionne correctement.
+![image](https://github.com/user-attachments/assets/4e0c1126-220e-4e94-b020-f55df6532e85)
+
 
 ### 2.2.3. DKIM
 
-- Documentez brièvement les étapes de mise en place du DKIM. 
-- Validez cette configuration en montrant un en-tête de mail
-- Montrez et commentez le résultat de l'analyse DKIM Validator. 
+- Pour mettre en place le DKIM, il faut tout d'abord générer les clés : ```docker exec -it mailserver setup config dkim```
+
+Cela crée les clés et la configuration à rajouter dans notre dns.
+
+![image](https://github.com/user-attachments/assets/4956cb08-fa54-4f47-9788-754c37f0cb06)
+
+On rajoute cela dans le DNS et on restart notre serveur mail en faisant un docker compose down puis up -d. (Sans faire cella, cela n'a pas fonctionné pour moi)
+- Et dans l'en-tête mail, j'ai bien ma signature DKIM : 
+
+![image](https://github.com/user-attachments/assets/5b20ecc6-6ce7-48bf-b3a3-ec97e0e48f12)
+
+- Resultat MXToolBox : 
+
+![image](https://github.com/user-attachments/assets/9398b364-8b63-42de-80b3-80c9eec0d142)
 
 ### 2.2.4. DMARC
 
+- Pour mettre en place le Dmarc, il suffit de rajouter une ligne dans le DNS qui servira à savoir comment traiter les mail potentiellement malveillant. Moi j'ai décidé de les mettres en quarantaine et d'ensuite envoyé un rapport sur mon mail : 
+```_dmarc.l2-6.ephec-ti.be.  3600  IN  TXT  "v=DMARC1; p=quarantine; rua=mailto:dudley@l2-6.ephec-ti.be; ruf=mailto:dudley@l2-6.ephec-ti.be; fo=1"```
+On rajoute ça sur le DNS et on rédermarre le DNS et le mailserver. 
 
-- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
-- Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+Il suffit ensuite de faire un DMARC sur MXToolBox pour vérifier si tout fonctionne. 
+
+![image](https://github.com/user-attachments/assets/a5d8f5bf-824f-4edb-a4ba-2ae93f5face4)
+
+-  Voici le score Spam Assasin :
+![image](https://github.com/user-attachments/assets/614baa95-1661-4de8-a78f-06907e215195)
+Les sécurité DKIM DMARC et SPF étant mis en place. Pour l'optimiser, il suffit d'éviter d'avoir un mail ressemblant à un mail frauduleux (mot "gratuit" "promo" ..., lien douteux, en-tête modifier, ...) 
 
 ## 2.3. Filtrage du spam
 
-- Documentez brièvement l'activation et la configuration de SpamAssassin.  
-- Validez son fonctionnement via la réception d'un email valide
-- Validez son fonctionnement via la réception d'un email suspect
+- Il suffit d'activer l'option dans mailserver.env en changeant ```ENABLE_SPAMASSASSIN=0``` à ```ENABLE_SPAMASSASSIN=1```
+- Dans mon mail Clean, rien a signaler : 
 
-# 3. Serveur mail secondaire (bonus)
-Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
+![image](https://github.com/user-attachments/assets/ef5a723e-3721-40ce-8d94-799b8217dacc)
+
+- Dans mon mail douteux par contre : 
+
+![image](https://github.com/user-attachments/assets/338d97c8-b99f-4d2d-96b7-b079045c8fc0)
+J'ai un flag et un score de quasi 1000 points spam.
+
