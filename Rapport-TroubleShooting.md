@@ -1,4 +1,4 @@
-# Bug Report
+# 1. Bug Report
 ## Descriptif du bug
 
 Lors de l'envoi d'un mail via notre serveur mail, la connexion pour la réception des mails fonctionne correctement sur le port 993, mais l'envoi génère une erreur. Le message d'erreur (Thunderbird) exact est :
@@ -72,7 +72,25 @@ Un port SMTP bloqué (465 ou 587).
 
 Un service SMTP non fonctionnel sur le conteneur.
 
-## Symptom 3 : Vérification de l'ouverture des ports du serveur mail
+## Symptom 3 : Verification Trace WireShark
+
+Outils : 
+
+Trace wireshark d'un envoie de mail sur thunderbird : 
+
+Résultat obtenu : 
+
+![Capture d’écran du 2025-04-13 14-47-31](https://github.com/user-attachments/assets/ec430686-448a-43d6-a2a6-9e6c97a177af)
+
+Plusieurs envoie de mon clients mais aucune réception.
+
+Conclusion: 
+
+La connexion ne parvient jamais à destination. Il semble que la communication soit bloquée avant d'atteindre le serveur, probablement en raison d'un filtrage ou d'un blocage par un pare-feu (ou un autre dispositif réseau).
+
+Le pare-feu du serveur ou un autre dispositif réseau pourrait être configuré pour refuser les connexions sur ce port (587), ce qui explique l'absence de réponse du serveur.
+
+## Symptom 4 : Vérification de l'ouverture des ports du serveur mail
 Commande :
 
 ```sudo ss -tuln | grep -E ':25|:465|:587|:993'```
@@ -92,7 +110,7 @@ Le conteneur expose bien les ports nécessaires.
 
 Reste à vérifier si ces ports sont exposés vers l’extérieur ou si un pare-feu/DNS empêche la communication.
 
-## Symptome 4 : Test d'un échange de mail en local.
+## Symptome 5 : Test d'un échange de mail en local.
 
 - **Commande / Outil** :  
   Utilisation de `swaks` depuis le serveur lui-même pour tester l’envoi d’un mail de `dudley@l2-6.ephec-ti.be` vers `paty@l2-6.ephec-ti.be`.
@@ -119,7 +137,7 @@ Reste à vérifier si ces ports sont exposés vers l’extérieur ou si un pare-
     - La remise locale des mails est fonctionnelle.
   - **Ce test isole donc le problème comme étant lié à l'envoi vers l'extérieur, et non au fonctionnement de base du serveur mail.**
 
-## Symptom 5 : Test de connectivité SMTP depuis le client
+## Symptom 6 : Test de connectivité SMTP depuis le client
 Commande (test depuis la machine cliente) :
 
 ```telnet l2-6.ephec-ti.be 587```
@@ -149,7 +167,7 @@ Cependant, l’envoi de mails depuis Thunderbird échoue :
 
 ---
 
-## Symptom 6 : Vérification de la configuration du pare-feu
+## Symptom 7 : Vérification de la configuration du pare-feu
 
 - **Commande / Outil** :  
   Utilisation de `ufw` pour vérifier les règles du pare-feu 
@@ -169,7 +187,7 @@ Cependant, l’envoi de mails depuis Thunderbird échoue :
   - Cela indique une **erreur de configuration du pare-feu**, où seulement le port IMAP est autorisé, mais les ports nécessaires pour l'envoi de mails ne sont pas ouverts.
   - **Action nécessaire** : Ouvrir les ports **587** et **465** dans les règles du pare-feu pour permettre l'envoi des mails.
 
-#3. Explication du problème
+# 3. Explication du problème
 
 ## **Le bug en lui-même** :  
 L'envoi des emails via le serveur SMTP ne fonctionnait pas. Les mails reçus étaient accessibles, mais les messages n'atteignaient pas le destinataire (externe au serveur). Après une investigation, il s'est avéré qu'un **blocage du pare-feu** sur les ports 25, 465, 587 empêchait l'application de se connecter au serveur de messagerie.
