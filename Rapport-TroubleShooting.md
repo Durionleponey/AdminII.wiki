@@ -3,7 +3,7 @@
 
 Lors de l'envoi d'un mail via notre serveur mail, la connexion pour la réception des mails fonctionne correctement sur le port 993, mais l'envoi génère une erreur. Le message d'erreur (Thunderbird) exact est :
 
-![Image](https://github.com/user-attachments/assets/fd2b2192-284b-47a2-b061-898800888b05)
+![image](https://github.com/user-attachments/assets/894cb91e-949a-4c2d-b861-70379f654004)
 
 Le résultat attendu est que l'envoi de mails fonctionne sans erreur. Le résultat obtenu est une erreur qui empêche l'envoi des mails, même si la réception semble se passer normalement.
 
@@ -60,7 +60,7 @@ Résultat obtenu :
 
 Message d'erreur affiché dans Thunderbird (voir screenshot ci-dessous) :
 
-![Image](https://github.com/user-attachments/assets/fd2b2192-284b-47a2-b061-898800888b05)
+![image](https://github.com/user-attachments/assets/81d3d0b1-d88d-4643-a39d-1955640159b2)
 
 Conclusion :
 
