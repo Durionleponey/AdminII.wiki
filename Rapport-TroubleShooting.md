@@ -22,7 +22,7 @@ Le client utilise le port 993 pour la réception des mails via IMAP.
 
 - **Infrastructure réseau** :  
 
-![Image](https://github.com/user-attachments/assets/a6d38273-0965-4d7e-97e5-17b149e71f67)
+![dedsvxfvfeze drawio](https://github.com/user-attachments/assets/f7b6bd5e-9f43-44cc-9a39-b0fae1b29480)
 
 - **Configuration utilisée** :  
   Pour accéder à la configuration, veuillez consulter [ce lien](https://github.com/dudleydehenau/AdminII/tree/Dudley/TP07).
@@ -245,6 +245,12 @@ Maintenant, on peut réessayer depuis le client.
 Et vérifier sur la boîte mail externe.
 
 ![image](https://github.com/user-attachments/assets/57c0d346-7160-4da4-b992-3c9e2b28f447)
+
+## LOGS
+
+On peut aussi voir que la connexion est affichée dans les logs (ce qui n’était pas le cas plus tôt, étant donné que le conteneur ne recevait aucune connexion).
+
+![image](https://github.com/user-attachments/assets/90fa7345-1fdc-40ae-9c8f-0b41272c4d73)
 
 Et nous voyons maintenant que tout fonctionne.  
 La procédure de validation nous a permis de valider le fonctionnement de l’envoi des mails de notre système.
