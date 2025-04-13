@@ -9,8 +9,8 @@
 - [TP06 : Sécurisation du service web public](https://github.com/dudleydehenau/AdminII/wiki/TP6-:-S%C3%A9curisation-du-service-web-public)
 - [TP07 : Sécurisation du service mail](https://github.com/dudleydehenau/AdminII/wiki/TP07-:-S%C3%A9curisation-Service-Mail)
 
-## 2. 🛠️ Configuration
-- [name](link)
+## 2. 🛠️ Annalyse & TroubleShooting
+- [TroubleShooting](https://github.com/dudleydehenau/AdminII/wiki/Rapport-TroubleShooting)
 
 ## 3. 💡 Méthodologie
 - [Méthodologie Docker sur VPS](https://github.com/dudleydehenau/AdminII/wiki/M%C3%A9thodologie)
