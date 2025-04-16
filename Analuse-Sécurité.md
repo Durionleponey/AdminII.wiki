@@ -45,3 +45,111 @@ Note : chaque port accesible depuis internet est annoté
 10. Service web
 11. Code source des sites web
 
+# 🔐 2. Vulnérabilités et menaces
+
+L’analyse ci-dessous repose sur les biens identifiés à l’étape précédente, et prend en compte les trois piliers de la sécurité de l’information : **Confidentialité**, **Intégrité** et **Disponibilité** (le modèle CIA).
+
+## Légende
+
+- **C** : Confidentialité
+- **I** : Intégrité
+- **D** : Disponibilité
+
+---
+
+## **1. Accès SSH**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Connexions autorisées avec clé | Divulgation de clé de connection |
+| I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions |
+| D | Port SSH exposé sans protection | Tentatives de connexions non voulu, déni de service |
+
+---
+
+## **2. Base de données**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Données non chiffrées | Vol de données sensibles (injection SQL, dump DB) |
+| I | Absence de validation des entrées | Injection SQL, altération des données |
+| D | Pas de réplication ou de sauvegarde | Perte totale en cas de panne ou attaque |
+
+---
+
+## **3. Service mail**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Mails envoyés sans chiffrement | Interception des communications |
+| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification des mails (SPAM, FISHING) |
+| D | Serveur SMTP ouvert ou non protégé | Usage comme relais de spam, mise en blacklist |
+
+---
+
+## **4. Réputation de l’organisation**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C *(Confidentialité)* | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique |
+| I *(Intégrité)* | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) |
+| D *(Disponibilité)* | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne |
+
+---
+
+## **5. Sauvegardes**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol |
+| I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable |
+| D | Sauvegardes absentes ou non testées | Perte définitive de données après incident |
+
+---
+
+## **6. Zone DNS**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Zone DNS modifiable sans authentification forte | Redirection malveillante des noms de domaine |
+| I | Modification non autorisée des enregistrements | Empoisonnement DNS |
+| D | Serveur DNS mal configuré ou vulnérable | Rupture de service DNS (sites inaccessibles) |
+
+---
+
+## **7. Serveur VPS**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Mots de passe faibles compte Administrateur VPS | Prise de contrôle du serveur via panneau administateur |
+| I | OS ou services non à jour | Altération des fichiers système via exploit |
+| D | Server VPS Down | Indisponibilité totale du serveur |
+
+---
+
+## **8. Comptes utilisateurs**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Mots de passe stockés en clair ou faibles | Vol d’identité, accès non autorisé |
+| I | Absence de contrôle des accès | Usurpation ou modification de privilèges |
+| D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de reset |
+
+---
+
+## **9. Certificats TLS/SSL**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Certificats expirés ou auto-signés | Risque de MITM (man-in-the-middle) |
+| I | Mauvais renouvellement ou usage | Dégradation du niveau de confiance utilisateur |
+| D | Erreur de configuration (ex: HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic |
+
+---
+
+## **10. Service web (Apache/Nginx)**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Mauvaise configuration SSL | Interception de trafic (MITM) |
+| I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu |
+| D | Failles non corrigées (DoS via HTTP, faille CVE) | Indisponibilité du site |
+
+---
+
+## **11. Code source des sites web**
+| CIA | Vulnérabilités | Menaces |
+|-----|----------------|---------|
+| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configs) |
+| I | Failles de sécurité | Modification du site ou attaque contre les utilisateurs |
+| D | Dépendances obsolètes/non maintenues | Plantage ou indisponibilité du service |
