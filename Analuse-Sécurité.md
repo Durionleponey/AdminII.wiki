@@ -166,3 +166,98 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Monitoring, redémarrage automatique, limite de requêtes |
 | 7 | Usurpation d’identité via envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
 | 8 | Mauvaise configuration DNS qui rend les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
+
+
+# 4. Contre-mesures
+
+Une fois les risques évalués, nous devons adopter des contre-mesures efficaces pour y faire face. 
+
+Ces contre-mesures peuvent être classées selon trois grandes catégories : **les personnes, les éléments physiques et les éléments informatiques.**
+
+---
+
+## **Contre-mesures sur les personnes**
+La sécurité passe avant tout par la sensibilisation et la bonne formation des utilisateurs et administrateurs. Il est donc nécessaire de :
+- Mettre en place une **politique stricte sur les mots de passe** (longueur minimale, complexité, changement régulier).
+- **Sensibiliser aux risques de phishing**, surtout pour les services mails.
+- Former les utilisateurs aux **bonnes pratiques d’administration** (connexion en SSH uniquement avec des clés, ne pas utiliser le compte root, etc.).
+- Documenter les procédures de sauvegarde, de restauration et d’intervention en cas d’incident.
+
+---
+
+## **Contre-mesures sur les éléments physiques**
+- Restreindre l’**accès physique aux machines** (VPS).
+- Posséder différents VPS chez différents fourniseurs sur différents site (Incident type Serveur Incendie OVH).
+
+---
+
+## **Contre-mesures sur les éléments informatiques**
+La majorité des contre-mesures concerne les machines, les logiciels et les services réseau :
+- **VPS** :
+  - Activation de **pare-feu (UFW)**.
+  - Désactivation du login root, **authentification par clé SSH**, installation de **Fail2ban**.
+- **DNS** :
+  - Sécurisation de la configuration BIND ou Unbound, application de **DNSSEC**.
+  - Surveillance des fichiers de zone et journalisation.
+- **Web et base de données** :
+  - Validation et échappement des entrées utilisateur.
+  - Configuration correcte des permissions sur la base de données (user avec accès limité).
+  - Sécurisation des accès à PHPMyAdmin si utilisé.
+- **Mail** :
+  - Mise en place de **TLS**, **SPF**, **DKIM** et **DMARC**.
+  - Filtrage des ports inutiles (par ex. SMTP ouvert uniquement si nécessaire).
+  - Surveillance des logs pour détecter les abus ou les erreurs.
+
+---
+
+
+## **Suivi des contre-mesures**
+
+La mise en œuvre d’une contre-mesure ne suffit pas à garantir la sécurité sur le long terme. Pour être réellement efficace, chaque mesure doit être suivie dans le temps à travers plusieurs actions structurées et rigoureuses :
+
+---
+### **Validation lors du déploiement**
+Avant de considérer une contre-mesure comme effective, il faut valider son bon fonctionnement :
+- **Test SSH** : s'assurer que la connexion au VPS ne fonctionne qu'avec une clé privée, et que le mot de passe est désactivé.
+- **Test du pare-feu** : vérifier que seuls les ports nécessaires sont ouverts (par exemple 80/443 pour le web, 53 pour le DNS, 25/587/993 pour les mails).
+- **Vérification DNSSEC** : tester que la signature des zones DNS fonctionne avec un outil comme `dig +dnssec`.
+- **Simulation d’injection SQL** : tester un formulaire avec des caractères spéciaux pour vérifier la bonne protection de la base de données.
+
+---
+
+### **Documentation claire et accessible**
+La documentation est utile pour assurer le changement d’administrateur :
+- **Procédures pas à pas** pour l’installation, la configuration, et la mise à jour des services.
+- **Fiches de configuration** pour chaque machine/service (ex. : `/etc/ssh/sshd_config`, `/etc/bind/named.conf.options`, `nginx.conf`, etc.).
+- **Inventaire des services et des ports utilisés**, avec un schéma réseau si possible.
+
+---
+
+### **Maintenance régulière**
+Une contre-mesure non maintenue perd en efficacité, voire devient une vulnérabilité :
+- **Mises à jour système automatiques** ou programmées régulièrement (via `unattended-upgrades`, `apt`, `dnf`, etc.).
+- **Mise à jour des applications (ex : PHP, MariaDB/MySQL, Postfix, Dovecot)** pour éviter les failles critiques (CVE).
+- **Revue de configuration périodique** (ex. : s’assurer que les règles Fail2ban sont toujours actives).
+
+---
+
+### **Monitoring actif**
+La surveillance en continu permet de détecter rapidement les anomalies ou les tentatives d’attaque :
+- **Surveillance des logs** :
+  - `/var/log/auth.log` pour SSH et les tentatives de connexion.
+  - `/var/log/mysql/error.log` pour la base de données.
+  - `/var/log/mail.log` pour le serveur de messagerie.
+- **Utilisation d’outils de supervision** :
+  - **Prometheus + Grafana** pour suivre la charge serveur, les accès, l’espace disque, etc.
+  - **Logwatch / Rsyslog** pour un rapport automatique des logs critiques.
+- **Alertes par mail** ou via webhook en cas d’anomalie (erreurs HTTP 500, trop de tentatives SSH, etc.).
+
+---
+
+### **Vérifications périodiques et audits**
+Même une configuration initialement sécurisée peut devenir vulnérable avec le temps :
+- **Tests de vulnérabilités** (Nessus, OpenVAS, Lynis).
+- **Audit SSH** : vérifier que seules les IP ou utilisateurs autorisés ont accès.
+- **Contrôle des permissions des fichiers sensibles** : fichiers de zone DNS, etc.
+- **Revue de comptes utilisateurs** : suppression des comptes inutiles ou oubliés.
+
