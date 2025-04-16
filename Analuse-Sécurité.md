@@ -1,4 +1,4 @@
-# 0. Introduction Infrastructure
+# **0. Introduction Infrastructure**
 
 L'infrastrucutre analysé est composé de 6 éléments :
 
@@ -15,7 +15,7 @@ Et un pare-feu installé directement sur l'hôte.
 
 Note : chaque port accesible depuis internet est annoté
 
-# 1. Liste des biens à protéger
+# **1. Liste des biens à protéger**
 
 | Bien | Type de bien | Description | Importance (Haute/Moyenne/Faible) |
 |------|--------------|-------------|-----------------------------------|
@@ -45,7 +45,7 @@ Note : chaque port accesible depuis internet est annoté
 10. Service web
 11. Code source des sites web
 
-# 🔐 2. Vulnérabilités et menaces
+# **2. Vulnérabilités et menaces**
 
 L’analyse ci-dessous repose sur les biens identifiés à l’étape précédente, et prend en compte les trois piliers de la sécurité de l’information : **Confidentialité**, **Intégrité** et **Disponibilité** (le modèle CIA).
 
@@ -153,3 +153,16 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configs) |
 | I | Failles de sécurité | Modification du site ou attaque contre les utilisateurs |
 | D | Dépendances obsolètes/non maintenues | Plantage ou indisponibilité du service |
+
+# **3. Analyse des risques**
+
+| # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
+|--:|--------|-------------|--------|-----------------------|----------------|
+| 1 | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation de root, fail2ban |
+| 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (utilisateurs envoyés vers un faux site) | Élevé | DNSSEC, sécurisation de la config BIND |
+| 3 | Injection SQL sur le site web | Moyenne | Fort | Moyen | Échappement des entrées utilisateurs, utilisation d’ORM |
+| 4 | Fuite de mails via une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
+| 5 | Perte de données de la base à cause d’un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
+| 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Monitoring, redémarrage automatique, limite de requêtes |
+| 7 | Usurpation d’identité via envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
+| 8 | Mauvaise configuration DNS qui rend les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
