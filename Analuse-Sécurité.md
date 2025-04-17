@@ -1,23 +1,23 @@
-# **0. Introduction Infrastructure**
+# **0. Introduction à l'infrastructure**
 
-L'infrastrucutre analysé est composé de 6 éléments :
+L'infrastructure analysée est composée de 6 éléments :
 
-5 Conteneurs : 
-   - DNS (BIND9)
-   - Serveur Web (NGINX)
-   - PHP
-   - Base de donnée (MariaDB)
-   - Serveur Mail (docker-mailserver)
+**5 conteneurs** :  
+- DNS (BIND9)  
+- Serveur Web (NGINX)  
+- PHP  
+- Base de données (MariaDB)  
+- Serveur mail (docker-mailserver)
 
-Et un pare-feu installé directement sur l'hôte. 
+Et un pare-feu installé directement sur l’hôte.
 
 ![V1_ShemaVps drawio](https://github.com/user-attachments/assets/a4e33e01-e462-49cf-9e24-bd3be3999c5d)
 
-Note : chaque port accesible depuis internet est annoté
+**Note** : chaque port accessible depuis Internet est annoté.
 
 # **1. Liste des biens à protéger**
 
-| Bien | Type de bien | Description | Importance (Haute/Moyenne/Faible) |
+| Bien | Type de bien | Description | Importance (Haute/Moyenne/Basse) |
 |------|--------------|-------------|-----------------------------------|
 | **Serveur VPS** | Physique/Logique | Serveur hébergeant les différents services (web, mail, DNS) | Haute |
 | **Accès SSH** | Logique | Point d’entrée pour l’administration du serveur | Haute |
@@ -47,12 +47,12 @@ Note : chaque port accesible depuis internet est annoté
 
 # **2. Vulnérabilités et menaces**
 
-L’analyse ci-dessous repose sur les biens identifiés à l’étape précédente, et prend en compte les trois piliers de la sécurité de l’information : **Confidentialité**, **Intégrité** et **Disponibilité** (le modèle CIA).
+L’analyse ci-dessous repose sur les biens identifiés à l’étape précédente et prend en compte les trois piliers de la sécurité de l’information : **Confidentialité**, **Intégrité** et **Disponibilité** (le modèle CIA).
 
 ## Légende
 
-- **C** : Confidentialité
-- **I** : Intégrité
+- **C** : Confidentialité  
+- **I** : Intégrité  
 - **D** : Disponibilité
 
 ---
@@ -60,18 +60,18 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **1. Accès SSH**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Connexions autorisées avec clé | Divulgation de clé de connection |
+| C | Connexions autorisées avec clé | Divulgation de clé de connexion |
 | I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions |
-| D | Port SSH exposé sans protection | Tentatives de connexions non voulu, déni de service |
+| D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service |
 
 ---
 
 ## **2. Base de données**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Données non chiffrées | Vol de données sensibles (injection SQL, dump DB) |
+| C | Données non chiffrées | Vol de données sensibles (injection SQL, dump de la base) |
 | I | Absence de validation des entrées | Injection SQL, altération des données |
-| D | Pas de réplication ou de sauvegarde | Perte totale en cas de panne ou attaque |
+| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne ou d’attaque |
 
 ---
 
@@ -79,8 +79,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
 | C | Mails envoyés sans chiffrement | Interception des communications |
-| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification des mails (SPAM, FISHING) |
-| D | Serveur SMTP ouvert ou non protégé | Usage comme relais de spam, mise en blacklist |
+| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails (SPAM, phishing) |
+| D | Serveur SMTP ouvert ou non protégé | Utilisation comme relais de spam, mise en liste noire |
 
 ---
 
@@ -107,70 +107,71 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 |-----|----------------|---------|
 | C | Zone DNS modifiable sans authentification forte | Redirection malveillante des noms de domaine |
 | I | Modification non autorisée des enregistrements | Empoisonnement DNS |
-| D | Serveur DNS mal configuré ou vulnérable | Rupture de service DNS (sites inaccessibles) |
+| D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS (sites inaccessibles) |
 
 ---
 
 ## **7. Serveur VPS**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Mots de passe faibles compte Administrateur VPS | Prise de contrôle du serveur via panneau administateur |
-| I | OS ou services non à jour | Altération des fichiers système via exploit |
-| D | Server VPS Down | Indisponibilité totale du serveur |
+| C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur via le panneau administrateur |
+| I | OS ou services non à jour | Altération des fichiers système via une faille |
+| D | Serveur VPS hors service | Indisponibilité totale du serveur |
 
 ---
 
 ## **8. Comptes utilisateurs**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Mots de passe stockés en clair ou faibles | Vol d’identité, accès non autorisé |
+| C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |
 | I | Absence de contrôle des accès | Usurpation ou modification de privilèges |
-| D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de reset |
+| D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de demandes de réinitialisation |
 
 ---
 
 ## **9. Certificats TLS/SSL**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Certificats expirés ou auto-signés | Risque de MITM (man-in-the-middle) |
-| I | Mauvais renouvellement ou usage | Dégradation du niveau de confiance utilisateur |
-| D | Erreur de configuration (ex: HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic |
+| C | Certificats expirés ou auto-signés | Risque d’attaque de type MITM (man-in-the-middle) |
+| I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs |
+| D | Erreur de configuration (ex : HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic |
 
 ---
 
 ## **10. Service web (Apache/Nginx)**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Mauvaise configuration SSL | Interception de trafic (MITM) |
+| C | Mauvaise configuration SSL | Interception du trafic (MITM) |
 | I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu |
-| D | Failles non corrigées (DoS via HTTP, faille CVE) | Indisponibilité du site |
+| D | Failles non corrigées (DoS via HTTP, CVE connues) | Indisponibilité du site |
 
 ---
 
 ## **11. Code source des sites web**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configs) |
-| I | Failles de sécurité | Modification du site ou attaque contre les utilisateurs |
-| D | Dépendances obsolètes/non maintenues | Plantage ou indisponibilité du service |
+| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) |
+| I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs |
+| D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service |
 
 # **3. Analyse des risques**
 
 | # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
-|--:|--------|-------------|--------|-----------------------|----------------|
-| 1 | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation de root, fail2ban |
-| 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (utilisateurs envoyés vers un faux site) | Élevé | DNSSEC, sécurisation de la config BIND |
-| 3 | Injection SQL sur le site web | Moyenne | Fort | Moyen | Échappement des entrées utilisateurs, utilisation d’ORM |
-| 4 | Fuite de mails via une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
-| 5 | Perte de données de la base à cause d’un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
-| 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Monitoring, redémarrage automatique, limite de requêtes |
-| 7 | Usurpation d’identité via envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
-| 8 | Mauvaise configuration DNS qui rend les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
+|---:|--------|-------------|--------|-----------------------|----------------|
+| 1 | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
+| 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection des utilisateurs vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
+| 3 | Injection SQL sur le site web | Moyenne | Fort | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
+| 4 | Fuite de mails due à une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
+| 5 | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
+| 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
+| 7 | Usurpation d'identité via l'envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
+| 8 | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
 
+---
 
-# 4. Contre-mesures
+# **4. Contre-mesures**
 
-Une fois les risques évalués, nous devons adopter des contre-mesures efficaces pour y faire face. 
+Une fois les risques évalués, nous devons adopter des contre-mesures efficaces pour y faire face.
 
 Ces contre-mesures peuvent être classées selon trois grandes catégories : **les personnes, les éléments physiques et les éléments informatiques.**
 
@@ -179,7 +180,7 @@ Ces contre-mesures peuvent être classées selon trois grandes catégories : **l
 ## **Contre-mesures sur les personnes**
 La sécurité passe avant tout par la sensibilisation et la bonne formation des utilisateurs et administrateurs. Il est donc nécessaire de :
 - Mettre en place une **politique stricte sur les mots de passe** (longueur minimale, complexité, changement régulier).
-- **Sensibiliser aux risques de phishing**, surtout pour les services mails.
+- **Sensibiliser aux risques de phishing**, notamment pour les services de messagerie.
 - Former les utilisateurs aux **bonnes pratiques d’administration** (connexion en SSH uniquement avec des clés, ne pas utiliser le compte root, etc.).
 - Documenter les procédures de sauvegarde, de restauration et d’intervention en cas d’incident.
 
@@ -187,77 +188,170 @@ La sécurité passe avant tout par la sensibilisation et la bonne formation des 
 
 ## **Contre-mesures sur les éléments physiques**
 - Restreindre l’**accès physique aux machines** (VPS).
-- Posséder différents VPS chez différents fourniseurs sur différents site (Incident type Serveur Incendie OVH).
+- Posséder plusieurs VPS chez différents fournisseurs et sur différents sites (ex. : incident de type incendie chez OVH).
 
 ---
 
 ## **Contre-mesures sur les éléments informatiques**
 La majorité des contre-mesures concerne les machines, les logiciels et les services réseau :
 - **VPS** :
-  - Activation de **pare-feu (UFW)**.
+  - Activation du **pare-feu (UFW)**.
   - Désactivation du login root, **authentification par clé SSH**, installation de **Fail2ban**.
 - **DNS** :
-  - Sécurisation de la configuration BIND ou Unbound, application de **DNSSEC**.
+  - Sécurisation de la configuration de BIND ou Unbound, application de **DNSSEC**.
   - Surveillance des fichiers de zone et journalisation.
 - **Web et base de données** :
   - Validation et échappement des entrées utilisateur.
-  - Configuration correcte des permissions sur la base de données (user avec accès limité).
-  - Sécurisation des accès à PHPMyAdmin si utilisé.
+  - Configuration correcte des permissions sur la base de données (utilisateur avec accès limité).
+  - Sécurisation des accès à phpMyAdmin, si utilisé.
 - **Mail** :
   - Mise en place de **TLS**, **SPF**, **DKIM** et **DMARC**.
-  - Filtrage des ports inutiles (par ex. SMTP ouvert uniquement si nécessaire).
-  - Surveillance des logs pour détecter les abus ou les erreurs.
+  - Filtrage des ports inutiles (par ex. : SMTP ouvert uniquement si nécessaire).
+  - Surveillance des journaux pour détecter les abus ou erreurs.
 
 ---
-
 
 ## **Suivi des contre-mesures**
 
 La mise en œuvre d’une contre-mesure ne suffit pas à garantir la sécurité sur le long terme. Pour être réellement efficace, chaque mesure doit être suivie dans le temps à travers plusieurs actions structurées et rigoureuses :
 
 ---
-### **Validation lors du déploiement**
+
+## **Validation lors du déploiement**
 Avant de considérer une contre-mesure comme effective, il faut valider son bon fonctionnement :
-- **Test SSH** : s'assurer que la connexion au VPS ne fonctionne qu'avec une clé privée, et que le mot de passe est désactivé.
+- **Test SSH** : s'assurer que la connexion au VPS ne fonctionne qu'avec une clé privée et que le mot de passe est désactivé.
 - **Test du pare-feu** : vérifier que seuls les ports nécessaires sont ouverts (par exemple 80/443 pour le web, 53 pour le DNS, 25/587/993 pour les mails).
 - **Vérification DNSSEC** : tester que la signature des zones DNS fonctionne avec un outil comme `dig +dnssec`.
 - **Simulation d’injection SQL** : tester un formulaire avec des caractères spéciaux pour vérifier la bonne protection de la base de données.
 
 ---
 
-### **Documentation claire et accessible**
-La documentation est utile pour assurer le changement d’administrateur :
-- **Procédures pas à pas** pour l’installation, la configuration, et la mise à jour des services.
+## **Documentation claire et accessible**
+La documentation est essentielle pour assurer la continuité en cas de changement d’administrateur :
+- **Procédures pas à pas** pour l’installation, la configuration et la mise à jour des services.
 - **Fiches de configuration** pour chaque machine/service (ex. : `/etc/ssh/sshd_config`, `/etc/bind/named.conf.options`, `nginx.conf`, etc.).
 - **Inventaire des services et des ports utilisés**, avec un schéma réseau si possible.
 
 ---
 
-### **Maintenance régulière**
+## **Maintenance régulière**
 Une contre-mesure non maintenue perd en efficacité, voire devient une vulnérabilité :
-- **Mises à jour système automatiques** ou programmées régulièrement (via `unattended-upgrades`, `apt`, `dnf`, etc.).
-- **Mise à jour des applications (ex : PHP, MariaDB/MySQL, Postfix, Dovecot)** pour éviter les failles critiques (CVE).
-- **Revue de configuration périodique** (ex. : s’assurer que les règles Fail2ban sont toujours actives).
+- **Mises à jour système automatiques** ou planifiées régulièrement (via `unattended-upgrades`, `apt`, `dnf`, etc.).
+- **Mises à jour des applications** (ex. : PHP, MariaDB/MySQL, Postfix, Dovecot) pour éviter les failles critiques (CVE).
+- **Revue périodique de la configuration** (ex. : s’assurer que les règles Fail2ban sont toujours actives).
 
 ---
 
-### **Monitoring actif**
-La surveillance en continu permet de détecter rapidement les anomalies ou les tentatives d’attaque :
-- **Surveillance des logs** :
+## **Monitoring actif**
+La surveillance continue permet de détecter rapidement les anomalies ou tentatives d’attaque :
+- **Surveillance des journaux** :
   - `/var/log/auth.log` pour SSH et les tentatives de connexion.
   - `/var/log/mysql/error.log` pour la base de données.
   - `/var/log/mail.log` pour le serveur de messagerie.
 - **Utilisation d’outils de supervision** :
   - **Prometheus + Grafana** pour suivre la charge serveur, les accès, l’espace disque, etc.
-  - **Logwatch / Rsyslog** pour un rapport automatique des logs critiques.
+  - **Logwatch / Rsyslog** pour des rapports automatiques des journaux critiques.
 - **Alertes par mail** ou via webhook en cas d’anomalie (erreurs HTTP 500, trop de tentatives SSH, etc.).
 
 ---
 
-### **Vérifications périodiques et audits**
+## **Vérifications périodiques et audits**
 Même une configuration initialement sécurisée peut devenir vulnérable avec le temps :
 - **Tests de vulnérabilités** (Nessus, OpenVAS, Lynis).
 - **Audit SSH** : vérifier que seules les IP ou utilisateurs autorisés ont accès.
 - **Contrôle des permissions des fichiers sensibles** : fichiers de zone DNS, etc.
-- **Revue de comptes utilisateurs** : suppression des comptes inutiles ou oubliés.
+- **Revue des comptes utilisateurs** : suppression des comptes inutiles ou oubliés.
 
+# 5. Gestion des risques résiduels et procédures de détection / réaction / récupération
+
+Même après l’identification des menaces et la mise en place de contre-mesures adaptées, certains risques subsistent. On parle alors de **risques résiduels**, qui peuvent être de deux types :
+- **Risques connus mais non traités**, souvent en raison de contraintes budgétaires, techniques ou propres à une société.
+- **Risques inconnus**, comme les failles 0-day ou des erreurs de configuration.
+
+La sécurité ne peut pas être assurée à 100 %, il faut donc mettre en place des procédures de **détection**, de **réaction** et de **récupération**, afin de **limiter l’impact** d’un incident de sécurité sur la société.
+
+---
+
+## **Détection des incidents**
+Pour pouvoir réagir à une attaque, encore faut-il être capable de la **détecter rapidement**. Cela passe par :
+- **La supervision des services critiques** (web, base de données, DNS, mail, etc.) via des outils comme **Prometheus** et des tableaux de bord Grafana.
+- **La surveillance des logs système** (authentification, erreurs, accès web, logs MySQL, etc.) avec des outils comme **Fail2ban**, **Logwatch** ou **Wazuh/OSSEC**.
+- **La mise en place de systèmes de détection d’intrusion**, comme **Snort** ou **Suricata**, pouvant alerter sur des comportements réseau anormaux.
+- **Des alertes automatisées** (email, SMS, webhook) dès qu’un seuil critique est dépassé (ex. : trop de connexions SSH échouées, usage CPU/disque anormal, etc.).
+
+---
+
+## **Réaction aux incidents**
+Une fois l’attaque détectée, une **réponse rapide et coordonnée** est nécessaire pour limiter les dégâts :
+- **Procédures claires et documentées** pour mobiliser les bonnes personnes rapidement (même en dehors des heures de travail).
+- **Isolation du système compromis** (ex. : couper temporairement un service web ou un accès SSH).
+- **Analyse de l’incident** pour comprendre la faille exploitée (analyse des logs, comparaison avec un état de référence, etc.).
+- **Communication interne** et externe si nécessaire (clients, fournisseur VPS…).
+- **Correction immédiate** : mise à jour, changement de mot de passe, modification des règles de pare-feu, etc.
+
+---
+
+## **Récupération après incident**
+Une fois la menace stoppée, il faut **restaurer les services** le plus rapidement possible, avec un objectif de continuité d’activité :
+- **Utilisation d’infrastructures de secours**, si disponibles (serveur de sauvegarde, répliques DNS, second site web…).
+- **Restauration depuis une sauvegarde saine**, après s’être assuré que celle-ci n’est pas compromise.
+- **Vérification de l’intégrité** des données et des services restaurés.
+- **Suivi post-incident** : rapport d’analyse, identification des leçons à tirer, amélioration des défenses.
+
+---
+
+## **Métriques pour la planification de la continuité d’activité**
+
+- **RPO (Recovery Point Objective)** : définit la **quantité de données** que l’on accepte de perdre en cas de panne.  
+  > _Exemple : un RPO de 1 h implique une sauvegarde toutes les heures, au minimum._
+
+- **RTO (Recovery Time Objective)** : correspond au **temps maximum acceptable d’indisponibilité** du service.  
+  > _Exemple : un RTO de 2 h implique que les services doivent être restaurés dans les deux heures suivant l’incident._
+
+---
+
+## **Exemple de mise en pratique (infrastructure VPS)**
+
+| Événement                     | Détection                              | Réaction                                                   | Récupération                                          |
+|------------------------------|-----------------------------------------|------------------------------------------------------------|------------------------------------------------------|
+| SSH compromis                | Alerte Fail2ban + pic d’échecs dans les logs | Interruption du service SSH, révocation des clés concernées | Réactivation avec de nouvelles clés, rotation des mots de passe |
+| Ransomware sur site web      | Alertes CPU/disque + logs suspects      | Isolation du conteneur/dossier, arrêt du service           | Restauration depuis une sauvegarde distante          |
+| Faille 0-day sur DNS BIND    | Annonce de CVE + scan régulier          | Application du patch, redémarrage contrôlé du service      | Vérification de l’intégrité des zones et des logs    |
+
+# **6. Amélioration continue**
+
+La gestion des risques et la sécurité informatique ne se limitent pas à une unique analyse. L'informatique évolue constamment : de nouvelles vulnérabilités apparaissent, les attaquants trouvent de nouvelles failles, et les infrastructures évoluent. C’est pourquoi l’analyse de sécurité doit s'**améliorer de manière continue**.
+
+L’objectif :
+1. **S’assurer que les contre-mesures mises en place restent efficaces dans le temps**.
+2. **Identifier de nouvelles menaces ou faiblesses potentielles** avant qu’elles ne soient exploitées.
+
+---
+
+## **Cycle d'amélioration continue**
+
+Ce cycle peut être structuré autour de quatre étapes principales, inspirées de la méthode **PDCA** (Plan – Do – Check – Act) :
+
+- **Plan (Planifier)** : Évaluation régulière des besoins en sécurité, des nouveaux risques apparus, et définition des améliorations à apporter.  
+- **Do (Mettre en œuvre)** : Application des nouvelles mesures ou modifications nécessaires (ex : mise à jour de configurations, ajout d’une solution de monitoring).  
+- **Check (Vérifier)** : Audit des changements, test de l’efficacité des nouvelles mesures, vérification des logs, surveillance de l’activité réseau.  
+- **Act (Agir / Ajuster)** : Adaptation des procédures, mise à jour de la documentation, formation continue du personnel concerné.
+
+---
+
+## **Moyens de mise en œuvre**
+
+Pour garantir l’efficacité de cette amélioration continue, plusieurs moyens peuvent être mobilisés :
+
+- **Veille technologique active** : suivre les annonces de sécurité (CVE, CERT, éditeurs de logiciels), les publications spécialisées, et rester informé des nouvelles menaces (malwares, vulnérabilités critiques, etc.).
+- **Suivi du fonctionnement quotidien** : analyser les journaux systèmes, les alertes de sécurité et les comportements réseau pour détecter des signaux faibles d’attaque ou de dysfonctionnement.
+- **Audits réguliers** : réaliser des audits internes ou faire appel à des auditeurs externes pour tester la résilience des systèmes et identifier d’éventuelles failles non documentées.
+- **Tests de sécurité (Pentests)** : organiser ponctuellement des tests d’intrusion pour simuler les actions d’un attaquant et valider la robustesse des contre-mesures.
+- **Mise à jour des procédures et de la documentation** : chaque changement ou incident doit être noté, analysé, et intégré dans les procédures futures.
+- **Formation continue des équipes** : les administrateurs et utilisateurs doivent être régulièrement formés aux nouvelles pratiques de sécurité, aux nouveaux outils déployés, et aux évolutions du règlement interne.
+
+---
+
+## **Conclusion**
+
+En définitive, la sécurité évolue de manière constante. C’est cette capacité à s’adapter et à évoluer qui permettra à l'entreprise de résister efficacement aux menaces actuelles et futures.
