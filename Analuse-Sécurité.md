@@ -11,9 +11,10 @@ L'infrastructure analysée est composée de 6 éléments :
 
 Et un pare-feu installé directement sur l’hôte.
 
-![V1_ShemaVps drawio](https://github.com/user-attachments/assets/a4e33e01-e462-49cf-9e24-bd3be3999c5d)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d36aa867-13ea-4a8d-b26e-ef2993bea865" alt="Shéma Réseaux VPS" width="300">
+</p>
 
-**Note** : chaque port accessible depuis Internet est annoté.
 
 # **1. Liste des biens à protéger**
 
