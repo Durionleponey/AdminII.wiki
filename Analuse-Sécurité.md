@@ -88,9 +88,9 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **4. Réputation de l’organisation**
 | CIA | Vulnérabilités | Menaces |
 |-----|----------------|---------|
-| C *(Confidentialité)* | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique |
-| I *(Intégrité)* | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) |
-| D *(Disponibilité)* | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne |
+| C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique |
+| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) |
+| D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne |
 
 ---
 
