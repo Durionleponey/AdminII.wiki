@@ -15,6 +15,8 @@
 ## Découverte du service Web 
 
 - Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+Elle ne convient pas car pour faire un build il faut un docker file qui doit être présent sur la machine ne local hors ce ne serait pas pratique de devoir exactement le même fichier dans les différents node.
+
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
 <img src="../img/woody_base.png" width="700" />
