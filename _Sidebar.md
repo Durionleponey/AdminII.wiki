@@ -14,7 +14,7 @@
 
 ## 2. 🛠️ Annalyse & TroubleShooting
 - [TroubleShooting](https://github.com/dudleydehenau/AdminII/wiki/Rapport-TroubleShooting)
-- [Annalyse Sécurité](https://github.com/dudleydehenau/AdminII/wiki/Analuse-S%C3%A9curit%C3%A9)
+- [Annalyse Sécurité](https://github.com/dudleydehenau/AdminII/wiki/Analyse-S%C3%A9curit%C3%A9)
 
 ## 3. 💡 Méthodologie
 - [Méthodologie Docker sur VPS](https://github.com/dudleydehenau/AdminII/wiki/M%C3%A9thodologie)
