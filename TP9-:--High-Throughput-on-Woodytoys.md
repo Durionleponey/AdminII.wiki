@@ -19,7 +19,11 @@ Elle ne convient pas car pour faire un build il faut un docker file qui doit êt
 
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
-<img src="../img/woody_base.png" width="700" />
+1. L'user demande d'afficher le site
+2. Nginx répond avec le front
+3. 
+
+<img src="https://github.com/dudleydehenau/AdminII/blob/Dudley/TP09/image.png" width="700" />
 <figcaption><small>Stack Woodytoys</small></figcaption>
 
 
