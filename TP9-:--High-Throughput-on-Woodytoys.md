@@ -122,24 +122,75 @@ time wget l'ipDunVPS/api/produits
 
 #### Questions 
 >1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
+
+
+Oui et non.
+
+- Avant : 1 client → ~15 s ; 2 clients → 2e client à ~30 s.
+- Après ajout de réplicas : 2 clients → tous les deux à ~15 s.
+
+**→ Amélioration :** le service reste disponible même avec plusieurs clients.  
+**→ Limite :** le temps de réponse reste élevé (~15 s), donc la performance brute ne s'améliore pas.
+
+
+- **Limitation 1 (charge simultanée)** : corrigée partiellement grâce aux réplicas.
+- **Limitation 2 (latence DB)** : non corrigée, les requêtes vers MySQL restent lentes.
+- **Limitation 3 (pas de cache)** : corrigée uniquement après ajout de Redis.
+
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database))
 
+- **Healthchecks (pour l’API)** : permettent de vérifier si le service est réellement prêt avant de recevoir du trafic. Cela évite d’envoyer des requêtes à une API lente ou en cours de démarrage.
+- **Placement constraints (pour la base de données)** : permettent de forcer le placement de la base sur une machine plus performante (avec plus de RAM ou un disque plus rapide), ce qui peut réduire le temps de réponse.
 
-# 2. Mise en place d'une cache
+# 2. Mise en place d’un cache
 
-- Documentez la mise en place du service Redis
-- Documentez les mesures de performances obtenues après cette modification. 
-- Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
+### Mise en place du service Redis
+
+- Ajout d’un nouveau service `redis` dans le fichier `docker-compose.yml`, sans utiliser l’image de base Redis par défaut.
+- Modification du code `woo.py` au niveau de l’endpoint `/api/products/last` :
+  - Ajout d’une vérification dans Redis avant de faire la requête SQL.
+  - Si la donnée est présente dans Redis, elle est renvoyée directement.
+  - Sinon, elle est récupérée depuis MySQL puis stockée en cache.
+
+### Mesures de performances après mise en place
+
+- Lorsqu’un client a déjà demandé la ressource :
+  - Temps de réponse moyen : **< 0.5 s**.
+- Sans cache (avant) : **~15 s**.
+
+### Analyse des résultats
+
+- **Oui, le cache améliore considérablement les performances.**
+- **Gain estimé : de 15 s à 0.5 s → amélioration d’environ 30x.**
+- La charge sur la base de données est réduite.
+- Réduction des temps de réponse pour tous les utilisateurs suivants.
+
+**Conclusion** : l’ajout de Redis est très efficace pour les données souvent consultées.
+
 
 # 3. CDN
 
-- Documentez la mise en oeuvre du CDN dans le service Web
-- Documentez les mesures de performances obtenues après cette modification. 
-- Analysez les résultats obtenus.  
+### Mise en œuvre du CDN
+
+- Un compte a été créé sur le service CDN de cloudflare.
+- Un enregistrement **CNAME** a été ajouté dans la zone DNS pour pointer vers le CDN.
+- Le but était de faire passer les requêtes statiques (images, JS, CSS) par le CDN pour améliorer les performances.
+
+ 
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
 
 
-Par exemple celle ci:
-<img src="../img/woody_cqrs.png" width="700" />
+### Optimisation DB : Réplication de base de données
+
+**Description**  
+La réplication consiste à copier les données d'une base principale (master) vers une ou plusieurs bases secondaires (replica/slave). Les requêtes en lecture peuvent être déportées vers les replicas, ce qui allège la charge sur la base principale.
+
+**Avantages**
+- **Scalabilité en lecture** : plusieurs serveurs peuvent répondre aux requêtes de lecture.
+- **Haute disponibilité** : si le master tombe, un replica peut prendre le relais (avec une bascule manuelle ou automatique).
+
+**Inconvénients**
+- **Latence de synchronisation** : les données ne sont pas toujours à jour instantanément sur les replicas.
+- **Complexité de gestion** : il faut configurer et surveiller la réplication (ex. avec MySQL Replication ou PostgreSQL Streaming Replication).
