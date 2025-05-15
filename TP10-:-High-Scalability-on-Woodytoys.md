@@ -69,11 +69,42 @@ server {
 ```
 
 
-# 2. Communication Asynchrone
+# 📨 2. Communication Asynchrone
 
-Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  N'hésitez pas à illustrer vos explications par un schéma. 
+###  Mise en place de RabbitMQ
 
-Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
+Nous avons utilisé **RabbitMQ** comme système de messagerie asynchrone dans notre architecture microservices Docker Swarm.
+
+- Le **service `api`** expose une route `GET /api/orders/do?order=...`
+- Cette route **publie un message dans une file `orders`** via RabbitMQ
+- Le message contient l’**ID de commande** et le **produit commandé**, au format `UUID:nom_du_produit`
+- Un **worker dédié** écoute cette file et traite chaque commande indépendamment
+
+
+
+### Configuration RabbitMQ
+
+```yaml
+rabbitmq:
+  image: rabbitmq:3-management
+  ports:
+    - "15672:15672"
+  networks:
+    - woody-net
+```
+
+- Le nom du service RabbitMQ doit être accessible dans le réseau Swarm (`host='rabbitmq'`)
+- L’interface Web est exposée sur le port 15672 pour vérification et debug
+
+### Adaptations apportées
+
+#### Côté `api`
+- Nous avons ajouté du code Python pour **publier le message dans RabbitMQ** lors de l’appel à `/api/orders/do`
+
+#### Côté `worker`
+- Création d’un service `worker` séparé qui consomme les messages de la queue `orders`
+- Ce worker appelle la fonction `process_order()` existante pour simuler un traitement métier (validation, DB...)
+
 
 # 3. API Gateway
 
