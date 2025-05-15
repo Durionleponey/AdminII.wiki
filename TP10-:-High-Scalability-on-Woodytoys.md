@@ -121,6 +121,4 @@ rabbitmq:
 * Test syntaxique : <code>nginx -t</code>
 * Tests de charge :
   * <code>ab -n 100 -c 5 https://api.example.com/v1/</code>
-  * <code>for i in {1..20}; do curl -H "apikey: test" -w "%{http_code}\n" -s -o /dev/null https://api.example.com/v1/; done</code>
-* Analyse des logs : <code>tail -f /var/log/nginx/api_access.log</code>
 * Vérification comportementale via Postman et navigateurs
