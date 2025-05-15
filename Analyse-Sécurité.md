@@ -356,3 +356,7 @@ Pour garantir l’efficacité de cette amélioration continue, plusieurs moyens 
 ## **Conclusion**
 
 En définitive, la sécurité évolue de manière constante. C’est cette capacité à s’adapter et à évoluer qui permettra à l'entreprise de résister efficacement aux menaces actuelles et futures.
+
+## **Documentation**
+
+Usage de l'IA : Utilisé pour l'orthographe et la grammaire uniquement. 
