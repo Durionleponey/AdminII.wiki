@@ -108,6 +108,19 @@ rabbitmq:
 
 # 3. API Gateway
 
- - Documentez comment vous avez protégé votre API contre une utilisation abusive. 
- - Expliquez votre procédure de validation de votre API Gateway. 
- 
+
+
+* Rate limiting configuré dans Nginx :
+  * <code>limit_req_zone $binary_remote_addr zone=client_ip_10rs:1m rate=1r/s;</code>
+  * <code>limit_req_zone $http_apikey zone=apikey_200rs:1m rate=200r/s;</code>
+* Application combinée dans les endpoints critiques :
+  * <code>limit_req zone=client_ip_10rs burst=5 nodelay;</code>
+  * <code>limit_req zone=apikey_200rs burst=20 nodelay;</code>
+* Réponse HTTP en cas d'abus : <code>429 Too Many Requests</code>
+
+* Test syntaxique : <code>nginx -t</code>
+* Tests de charge :
+  * <code>ab -n 100 -c 5 https://api.example.com/v1/</code>
+  * <code>for i in {1..20}; do curl -H "apikey: test" -w "%{http_code}\n" -s -o /dev/null https://api.example.com/v1/; done</code>
+* Analyse des logs : <code>tail -f /var/log/nginx/api_access.log</code>
+* Vérification comportementale via Postman et navigateurs
