@@ -120,5 +120,5 @@ rabbitmq:
 
 * Test syntaxique : <code>nginx -t</code>
 * Tests de charge :
-  * <code>ab -n 100 -c 5 https://api.example.com/v1/</code>
+  * <code>ab -n 100 -c 5 http://54.36.180.56/api/ping</code>
 * Vérification comportementale via Postman et navigateurs
