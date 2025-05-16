@@ -32,6 +32,7 @@ En ce qui concerne **MailServer**, il ne nécessite pas de communication avec le
 
 Et tous ces conteneurs se trouvent derrière un pare-feu (UFW) ne laissant passer que les ports autorisés.
 
+Tout cela se trouve dans l'hôte, qui lui-même est directement connecté à Internet.
 
 
 # **1. Liste des biens à protéger**
