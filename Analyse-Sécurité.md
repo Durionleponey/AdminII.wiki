@@ -15,6 +15,24 @@ Et un pare-feu installé directement sur l’hôte.
   <img src="https://github.com/user-attachments/assets/d36aa867-13ea-4a8d-b26e-ef2993bea865" alt="Shéma Réseaux VPS" width="300">
 </p>
 
+### Description du schéma
+Le schéma représente un VPS et les services (conteneurs Docker) qu'il héberge.
+Pour chaque conteneur, nous avons :
+
+* Son FQDN (s’il y a lieu)
+* Ses ports publiés et ouverts
+* Son nom de conteneur
+
+Nous pouvons aussi voir les différents réseaux qui isolent les communications des conteneurs.
+Le premier, **Zone DMZ**, permet la communication entre DNS, Nginx et PHP.
+Le deuxième, **Zone DB**, permet la communication entre PHP et MariaDB.
+Cette organisation permet à nos services sensibles (MariaDB) d’être plus isolés et de ne pas être directement ouverts sur la machine à porté de vulnérabilité.
+
+En ce qui concerne **MailServer**, il ne nécessite pas de communication avec les autres conteneurs. Il est donc isolé.
+
+Et tous ces conteneurs se trouvent derrière un pare-feu (UFW) ne laissant passer que les ports autorisés.
+
+
 
 # **1. Liste des biens à protéger**
 
