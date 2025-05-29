@@ -78,11 +78,16 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **1. Accès SSH**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
-| C | Connexions autorisées avec clé | Divulgation de clé de connexion |
-| I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions |
-| D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service |
+
+
+
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
+| C | Connexions autorisées avec clé | Divulgation de clé de connexion | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise |
+| I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions | Effacement accidentel des données utilisateurs, panne de service |
+| D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service, brut force sans limite | Saturation du service SSH, panne partielle ou totale du serveur, Indisponibilité du service suite à une intrusion non autorisée (brut force) |
+
+
 
 ---
 
