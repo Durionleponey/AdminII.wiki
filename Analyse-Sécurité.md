@@ -112,20 +112,22 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **4. Réputation de l’organisation**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique |
-| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) |
-| D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne |
+| C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique | Perte de client, perte financière
+| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) 
+ |Perte de client, perte financière
+| D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne | Perte de client, perte financière
 
 ---
 
 ## **5. Sauvegardes**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol |
-| I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable |
+| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | 
+Exploitation de données sensible de l'utilisateur en cas de dataleak |
+| I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable | Propagation d’erreurs dans les systèmes & Risque de sécurité
 | D | Sauvegardes absentes ou non testées | Perte définitive de données après incident |
+Perte des données importantes ou altération des données utilisateur |  
 
----
 
 ## **6. Zone DNS**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
@@ -197,6 +199,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 10 | Perte des données importantes ou altération des données utilisateur | Moyenne | Moyen | Moyen | Faire des backups sur plusieurs supports, de façon automatisée et testée |
 | 11 | Espionnage, récupération d’informations confidentielles en exploitant un service mail non encrypté | Moyenne | Moyen | Moyen | Utiliser le chiffrement des mails |
 | 12 | Perte de réputation du domaine, interruption du service | Moyenne | Moyen | Moyen | filtre mails destinés à votre domaine uniquement & authentification SMTP |
+| 13 | Absence de vérification d’intégrité des données | Propagation d’erreurs dans les systèmes, exécution de données altérées, risques de sécurité | Faible | Moyen | Moyen | Mettre en place des mécanismes d’intégrité (hash, signature, contrôle de version, sauvegardes vérifiées)
 
 
 
