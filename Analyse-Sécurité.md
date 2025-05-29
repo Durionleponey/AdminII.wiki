@@ -103,9 +103,9 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **3. Service mail**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Mails envoyés sans chiffrement | Interception des communications |
-| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails (SPAM, phishing) |
-| D | Serveur SMTP ouvert ou non protégé | Utilisation comme relais de spam, mise en liste noire |
+| C | Mails envoyés sans chiffrement | Interception des communications | Espionnage, récupération d’informations confidentielles
+| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing)
+| D | Serveur SMTP ouvert ou mal sécurisé | Utilisé comme relais de spam, risque de blacklistage | Perte de réputation du domaine, interruption du service
 
 ---
 
@@ -191,10 +191,12 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 4 | Fuite de mails due à une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
 | 5 | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
 | 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
-| 7 | Usurpation d'identité via l'envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
+| 7 | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing) | Faible | Haut | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
 | 8 | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
 | 9 | Exploitation de données sensible de l'utilisateur en cas de dataleak | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Hachage des données sensibles (mot de passe & carte de crédit) |
 | 10 | Perte des données importantes ou altération des données utilisateur | Moyenne | Moyen | Moyen | Faire des backups sur plusieurs supports, de façon automatisée et testée |
+| 11 | Espionnage, récupération d’informations confidentielles en exploitant un service mail non encrypté | Moyenne | Moyen | Moyen | Utiliser le chiffrement des mails |
+| 12 | Perte de réputation du domaine, interruption du service | Moyenne | Moyen | Moyen | filtre mails destinés à votre domaine uniquement & authentification SMTP |
 
 
 
