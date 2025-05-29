@@ -113,8 +113,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique | Perte de client, perte financière
-| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) 
- |Perte de client, perte financière
+| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) | Perte de client, perte financière
 | D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne | Perte de client, perte financière
 
 ---
@@ -122,19 +121,17 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **5. Sauvegardes**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | 
-Exploitation de données sensible de l'utilisateur en cas de dataleak |
+| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable | Propagation d’erreurs dans les systèmes & Risque de sécurité
-| D | Sauvegardes absentes ou non testées | Perte définitive de données après incident |
-Perte des données importantes ou altération des données utilisateur |  
+| D | Sauvegardes absentes ou non testées | Perte définitive de données après incident | Perte des données importantes ou altération des données utilisateur
 
 
 ## **6. Zone DNS**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Zone DNS modifiable sans authentification forte | Redirection malveillante des noms de domaine |
-| I | Modification non autorisée des enregistrements | Empoisonnement DNS |
-| D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS (sites inaccessibles) |
+| C | Zone DNS modifiable sans authentification forte, sans DNSSEC | Redirection malveillante des noms de domaine | Détournement du DNS pour rediriger les utilisateurs
+| I | Modification non autorisée des enregistrements | Empoisonnement DNS | Détournement du DNS pour rediriger les utilisateurs
+| D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS | Indisponibilité du site web
 
 ---
 
@@ -188,11 +185,12 @@ Perte des données importantes ou altération des données utilisateur |  
 | 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible| Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + Rotation régulière du mot de passe |
 | 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
 | 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection des utilisateurs vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
-| 3 | Utilisation d’injections pour leak des données | Moyenne | Extrême | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
+| 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
 | 3b | Utilisation d’injections pour exécuter du code malveillant côté client  | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
 | 4 | Fuite de mails due à une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
 | 5 | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
-| 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
+| 6a | Indisponibilité du site web (attaque DNS) | Faible | Fort | Moyen | DNSSEC, sécurisation de la configuration BIND, surveiller les requêtes DNS |
+| 6b | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
 | 7 | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing) | Faible | Haut | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
 | 8 | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
 | 9 | Exploitation de données sensible de l'utilisateur en cas de dataleak | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Hachage des données sensibles (mot de passe & carte de crédit) |
