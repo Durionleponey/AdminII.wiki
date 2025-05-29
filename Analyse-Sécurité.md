@@ -101,8 +101,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **3. Service mail**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Mails envoyés sans chiffrement | Interception des communications |
 | I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails (SPAM, phishing) |
 | D | Serveur SMTP ouvert ou non protégé | Utilisation comme relais de spam, mise en liste noire |
@@ -110,8 +110,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **4. Réputation de l’organisation**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique |
 | I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) |
 | D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne |
@@ -119,8 +119,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **5. Sauvegardes**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol |
 | I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable |
 | D | Sauvegardes absentes ou non testées | Perte définitive de données après incident |
@@ -128,8 +128,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **6. Zone DNS**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Zone DNS modifiable sans authentification forte | Redirection malveillante des noms de domaine |
 | I | Modification non autorisée des enregistrements | Empoisonnement DNS |
 | D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS (sites inaccessibles) |
@@ -137,8 +137,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **7. Serveur VPS**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur via le panneau administrateur |
 | I | OS ou services non à jour | Altération des fichiers système via une faille |
 | D | Serveur VPS hors service | Indisponibilité totale du serveur |
@@ -146,8 +146,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **8. Comptes utilisateurs**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |
 | I | Absence de contrôle des accès | Usurpation ou modification de privilèges |
 | D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de demandes de réinitialisation |
@@ -155,8 +155,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **9. Certificats TLS/SSL**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Certificats expirés ou auto-signés | Risque d’attaque de type MITM (man-in-the-middle) |
 | I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs |
 | D | Erreur de configuration (ex : HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic |
@@ -164,8 +164,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **10. Service web (Apache/Nginx)**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Mauvaise configuration SSL | Interception du trafic (MITM) |
 | I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu |
 | D | Failles non corrigées (DoS via HTTP, CVE connues) | Indisponibilité du site |
@@ -173,8 +173,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **11. Code source des sites web**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) |
 | I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs |
 | D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service |
