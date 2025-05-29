@@ -138,8 +138,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **7. Serveur VPS**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur via le panneau administrateur |
-| I | OS ou services non à jour | Altération des fichiers système via une faille |
+| C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur | Piratage du VPS via un mot de passe SSH faible
+| I | Système d’exploitation ou services non mis à jour | Altération ou compromission via vulnérabilité connue | Piratage du VPS par exploitation d’une faille non corrigée
 | D | Serveur VPS hors service | Indisponibilité totale du serveur |
 
 ---
@@ -184,6 +184,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 |---:|--------|-------------|--------|-----------------------|----------------|
 | 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible| Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + Rotation régulière du mot de passe |
 | 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
+| 1c | Piratage du VPS par exploitation d’une faille non corrigée | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Mettre en place des mises à jour régulières & scanner régulièrement les vulnérabilités avec un soft exemple (Nessus)|
 | 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection des utilisateurs vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
 | 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
 | 3b | Utilisation d’injections pour exécuter du code malveillant côté client  | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
