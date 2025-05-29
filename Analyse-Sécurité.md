@@ -94,9 +94,9 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **2. Base de données**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Données non chiffrées | Vol de données sensibles (injection SQL, dump de la base) |
-| I | Absence de validation des entrées | Injection SQL, altération des données |
-| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne ou d’attaque |
+| C | Données non chiffrées | Vol & lecture possible directement sans protection des données sensibles si injection SQL / dump de la db | Exploitation de données sensible de l'utilisateur en cas de dataleak
+| I | Absence de validation des entrées | Injection SQL, altération des données | Utilisation d’injections pour exécuter du code malveillant côté client
+| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne, d'erreur ou d’attaque |
 
 ---
 
@@ -186,12 +186,16 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible| Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + Rotation régulière du mot de passe |
 | 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
 | 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection des utilisateurs vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
-| 3 | Injection SQL sur le site web | Moyenne | Fort | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
+| 3 | Utilisation d’injections pour leak des données | Moyenne | Extrême | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
+| 3b | Utilisation d’injections pour exécuter du code malveillant côté client  | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
 | 4 | Fuite de mails due à une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
 | 5 | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
 | 6 | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
 | 7 | Usurpation d'identité via l'envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
 | 8 | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
+| 9 | Exploitation de données sensible de l'utilisateur en cas de dataleak | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Hachage des données sensibles (mot de passe & carte de crédit) |
+
+
 
 ---
 
