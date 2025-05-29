@@ -147,16 +147,16 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **8. Comptes utilisateurs**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |
-| I | Absence de contrôle des accès | Usurpation ou modification de privilèges |
-| D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de demandes de réinitialisation |
+| C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |Exploitation de données sensible de l'utilisateur en cas de dataleak
+| I | Absence de contrôle des accès | Usurpation ou modification de privilèges | 
+| D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de demandes de réinitialisation | Indisponibilité du site web
 
 ---
 
 ## **9. Certificats TLS/SSL**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Certificats expirés ou auto-signés | Risque d’attaque de type MITM (man-in-the-middle) |
+| C | Certificats TLS/SSL expirés | Risque d’attaque de type MITM (man-in-the-middle) & gros warning sur le navigateur du cient, créant de la confusion et de la méfiance | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 | I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs |
 | D | Erreur de configuration (ex : HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic |
 
