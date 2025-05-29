@@ -96,7 +96,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 |-----|----------------|---------|---------|
 | C | Données non chiffrées | Vol & lecture possible directement sans protection des données sensibles si injection SQL / dump de la db | Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Absence de validation des entrées | Injection SQL, altération des données | Utilisation d’injections pour exécuter du code malveillant côté client
-| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne, d'erreur ou d’attaque |
+| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne, d'erreur ou d’attaque | Perte des données importantes ou altération des données utilisateur, obligeant à des actions fastidieuses comme la reconfiguration du compte
 
 ---
 
@@ -194,6 +194,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 7 | Usurpation d'identité via l'envoi de faux mails | Faible | Moyen | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
 | 8 | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
 | 9 | Exploitation de données sensible de l'utilisateur en cas de dataleak | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Hachage des données sensibles (mot de passe & carte de crédit) |
+| 10 | Perte des données importantes ou altération des données utilisateur | Moyenne | Moyen | Moyen | Faire des backups sur plusieurs supports, de façon automatisée et testée |
 
 
 
