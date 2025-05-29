@@ -156,16 +156,16 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **9. Certificats TLS/SSL**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Certificats TLS/SSL expirés | Risque d’attaque de type MITM (man-in-the-middle) & gros warning sur le navigateur du cient, créant de la confusion et de la méfiance | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
-| I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs |
-| D | Erreur de configuration (ex : HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic |
+| C | Certificats TLS/SSL expirés | Risque d’attaque de type MITM (man-in-the-middle) & gros warning sur le navigateur du client, créant de la confusion et de la méfiance | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
+| I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
+| D | Erreur de configuration (ex : HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 
 ---
 
 ## **10. Service web (Apache/Nginx)**
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Mauvaise configuration SSL | Interception du trafic (MITM) |
+| C | Mauvaise configuration SSL | Interception du trafic (MITM) | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 | I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu |
 | D | Failles non corrigées (DoS via HTTP, CVE connues) | Indisponibilité du site |
 
@@ -199,6 +199,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 11 | Espionnage, récupération d’informations confidentielles en exploitant un service mail non encrypté | Moyenne | Moyen | Moyen | Utiliser le chiffrement des mails |
 | 12 | Perte de réputation du domaine, interruption du service | Moyenne | Moyen | Moyen | filtre mails destinés à votre domaine uniquement & authentification SMTP |
 | 13 | Absence de vérification d’intégrité des données | Propagation d’erreurs dans les systèmes, exécution de données altérées, risques de sécurité | Faible | Moyen | Moyen | Mettre en place des mécanismes d’intégrité (hash, signature, contrôle de version, sauvegardes vérifiées)
+| 14 | Données non chiffrées en raison d’une mauvaise configuration ou de certificats expirés | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place une gestion automatique des certificats (Let’s Encrypt, Certbot), surveiller leur expiration, vérifier régulièrement la configuration TLS/SSL
+
 
 
 
