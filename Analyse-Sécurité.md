@@ -83,7 +83,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 
 | CIA | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Connexions autorisées avec clé | Divulgation de clé de connexion | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise |
+| C | Connexions autorisées avec clé ou avec mot de passe | Divulgation de clé de connexion ou du mot de passe | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise, Indisponibilité du service suite à une intrusion non autorisée |
 | I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions | Effacement accidentel des données utilisateurs, panne de service |
 | D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service, brut force sans limite | Saturation du service SSH, panne partielle ou totale du serveur, Indisponibilité du service suite à une intrusion non autorisée (brut force) |
 
@@ -92,8 +92,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **2. Base de données**
-| CIA | Vulnérabilités | Menaces |
-|-----|----------------|---------|
+| CIA | Vulnérabilités | Menaces | Risque associé | 
+|-----|----------------|---------|---------|
 | C | Données non chiffrées | Vol de données sensibles (injection SQL, dump de la base) |
 | I | Absence de validation des entrées | Injection SQL, altération des données |
 | D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne ou d’attaque |
@@ -183,7 +183,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 
 | # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |---:|--------|-------------|--------|-----------------------|----------------|
-| 1 | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
+| 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible| Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + Rotation régulière du mot de passe |
+| 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
 | 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection des utilisateurs vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
 | 3 | Injection SQL sur le site web | Moyenne | Fort | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
 | 4 | Fuite de mails due à une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
