@@ -78,11 +78,11 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **1. Accès SSH**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
-| C | Connexions autorisées avec clé ou avec mot de passe | Divulgation de clé de connexion ou du mot de passe | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise, Indisponibilité du service suite à une intrusion non autorisée |
-| I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions | Effacement accidentel des données utilisateurs, panne de service |
-| D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service, brut force sans limite | Saturation du service SSH, panne partielle ou totale du serveur, Indisponibilité du service suite à une intrusion non autorisée (brut force) |
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|--------|
+| C | Connexions autorisées avec clé ou avec mot de passe | Divulgation de clé de connexion ou du mot de passe | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise, Indisponibilité du service suite à une intrusion non autorisée | 1a 
+| I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions | Effacement accidentel des données utilisateurs, panne de service | 10 |
+| D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service, brut force sans limite | Saturation du service SSH, panne partielle ou totale du serveur, Indisponibilité du service suite à une intrusion non autorisée (brut force) | 1b |
 
 
 
@@ -181,7 +181,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | #  | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |----|--------|-------------|--------|----------------------|---------------|
 | 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible  | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + rotation régulière du mot de passe |
-| 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, Fail2Ban |
+| 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, Fail2Ban, mot de passe robuste |
 | 1c | Piratage du VPS par exploitation d’une faille non corrigée | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Mises à jour régulières & scan de vulnérabilités (ex. Nessus) |
 | 2  | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
 | 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Élevé | Échappement des entrées, utilisation d’un ORM |
@@ -193,7 +193,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 7b | Indisponibilité du site web (DDoS ou crash PHP) | Faible  | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
 | 8  | Usurpation d’identité via faux mails (spam/phishing) | Faible  | Haut | Moyen | Mise en place de SPF, DKIM et DMARC |
 | 9  | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
-| 10 | Perte ou altération de données importantes | Moyenne | Moyen | Moyen | Backups multi-supports automatisés et testés |
+| 10 | Perte ou altération de données importantes | Moyenne | Moyen | Moyen | Backups multi-supports automatisés et testés + ne pas travailler avec sudo, moindre privilège |
 | 11 | Espionnage via service mail non chiffré | Moyenne | Moyen | Moyen | Chiffrement des mails |
 | 12 | Perte de réputation du domaine / interruption de service | Moyenne | Moyen | Moyen | Filtrer les mails internes & authentification SMTP |
 | 13 | Absence de vérification d’intégrité des données | Faible  | Moyen (propagation d’erreurs, exécution de données altérées) | Moyen | Hash, signature, contrôle de version, sauvegardes vérifiées |
