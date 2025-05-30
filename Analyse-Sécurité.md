@@ -100,44 +100,44 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **3. Service mail**
 | # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
 |-----|----------------|---------|---------|----|
-| C | Mails envoyés sans chiffrement | Interception des communications | Espionnage, récupération d’informations confidentielles
-| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing)
-| D | Serveur SMTP ouvert ou mal sécurisé | Utilisé comme relais de spam, risque de blacklistage | Perte de réputation du domaine, interruption du service
+| C | Mails envoyés sans chiffrement | Interception des communications | Espionnage, récupération d’informations confidentielles | 11 |
+| I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing) | 8 |
+| D | Serveur SMTP ouvert ou mal sécurisé | Utilisé comme relais de spam, risque de blacklistage | Perte de réputation du domaine, interruption du service | 12 |
 
 ---
 
 ## **4. Réputation de l’organisation**
 | # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
 |-----|----------------|---------|---------|----|
-| C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique | Perte de client, perte financière
-| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) | Perte de client, perte financière
-| D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne | Perte de client, perte financière
+| C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique | Perte de client, perte financière | 6 |
+| I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) | Perte de client, perte financière | 8 |
+| D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne | Perte de client, perte financière | 12 |
 
 ---
 
 ## **5. Sauvegardes**
 | # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
 |-----|----------------|---------|---------|----|
-| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | Exploitation de données sensible de l'utilisateur en cas de dataleak
-| I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable | Propagation d’erreurs dans les systèmes & Risque de sécurité
-| D | Sauvegardes absentes ou non testées | Perte définitive de données après incident | Perte des données importantes ou altération des données utilisateur
+| C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | Exploitation de données sensible de l'utilisateur en cas de dataleak | 5 |
+| I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable | Propagation d’erreurs dans les systèmes & Risque de sécurité | 13 |
+| D | Sauvegardes absentes ou non testées | Perte définitive de données après incident | Perte des données importantes ou altération des données utilisateur | 10 |
 
 
 ## **6. Zone DNS**
 | # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
 |-----|----------------|---------|---------|----|
-| C | Zone DNS modifiable sans authentification forte, sans DNSSEC | Redirection malveillante des noms de domaine | Détournement du DNS pour rediriger les utilisateurs
-| I | Modification non autorisée des enregistrements | Empoisonnement DNS | Détournement du DNS pour rediriger les utilisateurs
-| D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS | Indisponibilité du site web
+| C | Zone DNS modifiable sans authentification forte, sans DNSSEC | Redirection malveillante des noms de domaine | Détournement du DNS pour rediriger les utilisateurs | 2 |
+| I | Modification non autorisée des enregistrements | Empoisonnement DNS | Détournement du DNS pour rediriger les utilisateurs | 7a
+| D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS | Indisponibilité du site web | 2 |
 
 ---
 
 ## **7. Serveur VPS**
 | # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
 |-----|----------------|---------|---------|----|
-| C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur | Piratage du VPS via un mot de passe SSH faible
-| I | Système d’exploitation ou services non mis à jour | Altération ou compromission via vulnérabilité connue | Piratage du VPS par exploitation d’une faille non corrigée
-| D | Serveur VPS hors service | Indisponibilité totale du serveur |
+| C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur | Piratage du VPS via un mot de passe SSH faible | 2
+| I | Système d’exploitation ou services non mis à jour | Altération ou compromission via vulnérabilité connue | Piratage du VPS par exploitation d’une faille non corrigée | 1c |
+| D | Serveur VPS hors service | Indisponibilité totale du serveur | Perte de client perte de confiance, perte financière | 1d |
 
 ---
 
@@ -183,6 +183,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible  | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + rotation régulière du mot de passe |
 | 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, Fail2Ban, mot de passe robuste |
 | 1c | Piratage du VPS par exploitation d’une faille non corrigée | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Mises à jour régulières & scan de vulnérabilités (ex. Nessus) |
+| 1d | Crash du VPS | Élevé | Élevé (indisponibilité totale du service) | Élevé | Sauvegardes régulières, système de monitoring, plan de reprise d'activité|
 | 2  | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
 | 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Élevé | Échappement des entrées, utilisation d’un ORM |
 | 3b | Utilisation d’injections pour exécuter du code malveillant côté client | Moyenne | Extrême (perte de confiance, réputation, poursuites) | Élevé | Échappement des entrées, utilisation d’un ORM |
@@ -200,6 +201,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 14 | Données non chiffrées (mauvaise config ou certificats expirés) | Faible  | Moyen (perte de confiance, exposition de données) | Moyen | Gestion auto des certificats (Let’s Encrypt), surveillance TLS/SSL |
 | 15 | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients à cause d'une modification des fichiers de configuration du a des droits mal géré en cas de compromission du serveur web | Faible  | Moyen (perte de confiance, exposition) | Moyen | Permissions strictes (ex. ro) |
 | 16 | Instabilité due à des dépendances obsolètes | Faible  | Moyen (indisponibilité, mauvaise UX) | Moyen | Veille techno, mises à jour régulières, outils de gestion de vulnérabilités |
+
 
 
 
