@@ -224,8 +224,7 @@ Contre-ref | Contre-mesure | Catégorie | Explication / justification |
 1c | Mises à jour régulières & scan de vulnérabilités (ex. Nessus) | Informatique | Les correctifs ferment les failles avant qu’elles ne soient utilisées. Le scanner liste les vulnérabilités pour une réaction immédiate |
 1d | Sauvegardes régulières, système de monitoring, plan de reprise d’activité | Physique | Les copies hors ligne ramènent les données après un crash. La surveillance et le plan documenté guident la remise en service |
 2 | DNSSEC, sécurisation de la configuration BIND | Informatique | Les réponses signées bloquent le cache poisoning. Le durcissement retire recursion ouverte et autres fonctions risquées |
-3a, 3b | Échappement des entrées, utilisation d’un ORM | Informatique | Chaque caractère spécial est neutralisé avant la base. L’ORM génère du SQL sûr donc l’injection ne passe pas
-
+3a, 3b | Échappement des entrées, utilisation d’un ORM | Informatique | Chaque caractère spécial est neutralisé avant la base. L’ORM génère du SQL sûr donc l’injection ne passe pas |
 4 | Sauvegarde automatique + export régulier hors site | Physique | Dump régulier pour ne pas trop perdre + stockage distant et multiple pour garantir une copie survivante. | Hash fort rend le mot de passe illisible même volé. Les cartes bancaires hachées demeurent inutiles pour l’attaquant ou alors demande des heures de brut force.
 5 | Hachage des données sensibles (mots de passe, CB) | Informatique
 6 | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC | Informatique
