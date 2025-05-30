@@ -229,9 +229,9 @@ Contre-ref | Contre-mesure | Catégorie | Explication / justification |
 5 | Hachage des données sensibles (mots de passe, CB) | Informatique | Hash fort avec sel rend le mot de passe illisible même volé. Les cartes bancaires hachées demeurent inutiles pour l’attaquant
 6 | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC | Informatique | TLS chiffre le transport donc personne ne lit en clair |
 7a | DNSSEC,  sécurisation BIND, surveillance des requêtes | Informatique | La zone authentifiée sécurise et empêche le cache poisoning et les métriques volume détectent l’attaque DNS |
-7b | Surveillance, redémarrage automatique, limitation des requêtes | Informatique
+7b | Surveillance, redémarrage automatique, limitation des requêtes | Informatique | Le service redémarre dès la panne PHP. La limite de requêtes freine l'attaque DDoS.
 8 | Mise en place de SPF, DKIM & DMARC | Informatique
-9 | Vérifications régulières, supervision DNS | Informatique
+9 | Vérifications régulières, supervision DNS | Informatique 
 10 | Backups multi-supports automatisés et testés, ne pas travailler avec sudo, moindre privilège | Personnes
 11 | Chiffrement des mails | Informatique | Le contenu reste privé sans la clé du destinataire donc l’espionnage échoue |
 12 | Filtrage des mails internes & authentification SMTP | Informatique | L’authentification prouve l’expéditeur et préserve la réputation + Le filtrage stoppe les envois suspects |
