@@ -226,19 +226,19 @@ Contre-ref | Contre-mesure | Catégorie | Explication / justification |
 2 | DNSSEC, sécurisation de la configuration BIND | Informatique | Les réponses signées bloquent le cache poisoning. Le durcissement retire recursion ouverte et autres fonctions risquées |
 3a, 3b | Échappement des entrées, utilisation d’un ORM | Informatique | Chaque caractère spécial est neutralisé avant la base. L’ORM génère du SQL sûr donc l’injection ne passe pas |
 4 | Sauvegarde automatique + export régulier hors site | Physique | Dump régulier pour ne pas trop perdre + stockage distant et multiple pour garantir une copie survivante. | Hash fort rend le mot de passe illisible même volé. Les cartes bancaires hachées demeurent inutiles pour l’attaquant ou alors demande des heures de brut force.
-5 | Hachage des données sensibles (mots de passe, CB) | Informatique
-6 | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC | Informatique
-7a | DNSSEC,  sécurisation BIND, surveillance des requêtes | Informatique
+5 | Hachage des données sensibles (mots de passe, CB) | Informatique | Hash fort avec sel rend le mot de passe illisible même volé. Les cartes bancaires hachées demeurent inutiles pour l’attaquant
+6 | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC | Informatique | TLS chiffre le transport donc personne ne lit en clair |
+7a | DNSSEC,  sécurisation BIND, surveillance des requêtes | Informatique | La zone authentifiée sécurise et empêche le cache poisoning et les métriques volume détectent l’attaque DNS |
 7b | Surveillance, redémarrage automatique, limitation des requêtes | Informatique
 8 | Mise en place de SPF, DKIM & DMARC | Informatique
 9 | Vérifications régulières, supervision DNS | Informatique
 10 | Backups multi-supports automatisés et testés, ne pas travailler avec sudo, moindre privilège | Personnes
-11 | Chiffrement des mails | Informatique
-12 | Filtrage des mails internes & authentification SMTP | Informatique
-13 | Hash, signature, contrôle de version, sauvegardes vérifiées | Informatique
-14 | Gestion automatique des certificats (Let’s Encrypt), surveillance TLS/SSL | Informatique
-15 | Permissions strictes (lecture seule, etc.) | Informatique
-16 | Veille technologique, mises à jour régulières, outils de gestion de vulnérabilités | Personnes
+11 | Chiffrement des mails | Informatique | Le contenu reste privé sans la clé du destinataire donc l’espionnage échoue |
+12 | Filtrage des mails internes & authentification SMTP | Informatique | L’authentification prouve l’expéditeur et préserve la réputation + Le filtrage stoppe les envois suspects |
+13 | Hash, signature, contrôle de version, sauvegardes vérifiées | Informatique | Chaque fichier est signé et versionné, toute altération est visible et réversible |
+14 | Gestion automatique des certificats (Let’s Encrypt), surveillance TLS/SSL | Informatique | Renouvellement automatique évite un certificat expiré
+15 | Permissions strictes (lecture seule, etc.) | Informatique | Même si le serveur web tombe, l’attaquant ne peut rien écrire donc le code reste intact
+16 | Veille technologique, mises à jour régulières, outils de gestion de vulnérabilités | Personnes | La veille repère les bibliothèques périmées. Les mises à jour continues maintiennent la stabilité et la sécurité |
 
 
 ---
