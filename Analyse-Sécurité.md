@@ -180,28 +180,31 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 
 # **3. Analyse des risques**
 
-| # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
-|---:|--------|-------------|--------|-----------------------|----------------|
-| 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible| Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + Rotation régulière du mot de passe |
-| 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, fail2ban |
-| 1c | Piratage du VPS par exploitation d’une faille non corrigée | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Mettre en place des mises à jour régulières & scanner régulièrement les vulnérabilités avec un soft exemple (Nessus)|
-| 2 | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection des utilisateurs vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
-| 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
-| 3b | Utilisation d’injections pour exécuter du code malveillant côté client  | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Échappement des entrées utilisateurs, utilisation d’un ORM |
-| 4 | Fuite de mails due à une mauvaise configuration SMTP | Faible | Moyen (perte de confidentialité) | Moyen | Configuration stricte de Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
-| 5 | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique de la base + export régulier hors du site |
-| 6a | Indisponibilité du site web (attaque DNS) | Faible | Fort | Moyen | DNSSEC, sécurisation de la configuration BIND, surveiller les requêtes DNS |
-| 6b | Indisponibilité du site web (attaque DDoS ou crash PHP) | Faible | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
-| 7 | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing) | Faible | Haut | Faible à moyen | Mise en place de SPF, DKIM et DMARC |
-| 8 | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
-| 9 | Exploitation de données sensible de l'utilisateur en cas de dataleak | Moyenne | Extrême (perte de confiance des utilisateurs, réputation de l'entreprise, utilisateurs en danger, attaque en justice, amende) | Moyen | Hachage des données sensibles (mot de passe & carte de crédit) |
-| 10 | Perte des données importantes ou altération des données utilisateur | Moyenne | Moyen | Moyen | Faire des backups sur plusieurs supports, de façon automatisée et testée |
-| 11 | Espionnage, récupération d’informations confidentielles en exploitant un service mail non encrypté | Moyenne | Moyen | Moyen | Utiliser le chiffrement des mails |
-| 12 | Perte de réputation du domaine, interruption du service | Moyenne | Moyen | Moyen | filtre mails destinés à votre domaine uniquement & authentification SMTP |
-| 13 | Absence de vérification d’intégrité des données | Propagation d’erreurs dans les systèmes, exécution de données altérées, risques de sécurité | Faible | Moyen | Moyen | Mettre en place des mécanismes d’intégrité (hash, signature, contrôle de version, sauvegardes vérifiées)
-| 14 | Données non chiffrées en raison d’une mauvaise configuration ou de certificats expirés | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place une gestion automatique des certificats (Let’s Encrypt, Certbot), surveiller leur expiration, vérifier régulièrement la configuration TLS/SSL
-| 15 | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients à cause d'une modification des fichiers de configuration du a des droits mal géré en cas de compromission du serveur web | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place un système de permissions strictes exemple :ro
-| 16 | Instabilité du service causée par des dépendances obsolètes ou non maintenues | Problèmes de stabilité, mauvaise expérience utilisateur, indisponibilité du service | Faible | Moyen | Moyen | Mettre en place une gestion rigoureuse des dépendances : veille technologique, mises à jour régulières, outils de gestion de vulnérabilités
+# **3. Analyse des risques**
+
+| #  | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
+|----|--------|-------------|--------|----------------------|---------------|
+| 1a | Piratage du VPS via divulgation de clé de connexion ou du mot de passe | Faible  | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH et mot de passe combinés + rotation régulière du mot de passe |
+| 1b | Piratage du VPS via un mot de passe SSH faible | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Authentification par clé SSH, désactivation du compte root, Fail2Ban |
+| 1c | Piratage du VPS par exploitation d’une faille non corrigée | Moyenne | Fort (prise de contrôle du serveur) | Élevé | Mises à jour régulières & scan de vulnérabilités (ex. Nessus) |
+| 2  | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
+| 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Élevé | Échappement des entrées, utilisation d’un ORM |
+| 3b | Utilisation d’injections pour exécuter du code malveillant côté client | Moyenne | Extrême (perte de confiance, réputation, poursuites) | Élevé | Échappement des entrées, utilisation d’un ORM |
+| 5  | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique + export régulier hors site |
+| 9  | Exploitation de données sensibles en cas de dataleak | Moyenne | Extrême (perte de confiance, poursuites) | Élevé | Hachage des données sensibles (mots de passe, CB) |
+| 4  | Fuite de mails due à une mauvaise configuration SMTP | Faible  | Moyen (perte de confidentialité) | Moyen | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
+| 6a | Indisponibilité du site web (attaque DNS) | Faible  | Fort | Moyen | DNSSEC, sécurisation BIND, surveillance des requêtes |
+| 6b | Indisponibilité du site web (DDoS ou crash PHP) | Faible  | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
+| 7  | Usurpation d’identité via faux mails (spam/phishing) | Faible  | Haut | Moyen | Mise en place de SPF, DKIM et DMARC |
+| 8  | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
+| 10 | Perte ou altération de données importantes | Moyenne | Moyen | Moyen | Backups multi-supports automatisés et testés |
+| 11 | Espionnage via service mail non chiffré | Moyenne | Moyen | Moyen | Chiffrement des mails |
+| 12 | Perte de réputation du domaine / interruption de service | Moyenne | Moyen | Moyen | Filtrer les mails internes & authentification SMTP |
+| 13 | Absence de vérification d’intégrité des données | Faible  | Moyen (propagation d’erreurs, exécution de données altérées) | Moyen | Hash, signature, contrôle de version, sauvegardes vérifiées |
+| 14 | Données non chiffrées (mauvaise config ou certificats expirés) | Faible  | Moyen (perte de confiance, exposition de données) | Moyen | Gestion auto des certificats (Let’s Encrypt), surveillance TLS/SSL |
+| 15 | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients à cause d'une modification des fichiers de configuration du a des droits mal géré en cas de compromission du serveur web | Faible  | Moyen (perte de confiance, exposition) | Moyen | Permissions strictes (ex. ro) |
+| 16 | Instabilité due à des dépendances obsolètes | Faible  | Moyen (indisponibilité, mauvaise UX) | Moyen | Veille techno, mises à jour régulières, outils de gestion de vulnérabilités |
+
 
 
 
