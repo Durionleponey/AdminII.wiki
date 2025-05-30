@@ -217,10 +217,10 @@ Ces contre-mesures peuvent être classées selon trois grandes catégories : **l
 
 ---
 
-Contre-ref | Contre-mesure | Catégorie
--- | -- | --
-1a | Authentification par clé SSH + mot de passe, rotation régulière du mot de passe | Informatique
-1b | Authentification par clé SSH, désactivation du compte root, Fail2Ban, mot de passe robuste | Informatique
+Contre-ref | Contre-mesure | Catégorie | Explication / justification |
+-- | -- | -- | --
+1a | Authentification par clé SSH + mot de passe, rotation régulière du mot de passe | Informatique | Clé et mot de passe forment deux secrets isolés. Changer le mot de passe réduit la fenêtre d’attaque |
+1b | Authentification par clé SSH, désactivation du compte root, Fail2Ban, mot de passe robuste | Informatique | La clé évite l’envoi d’un mot de passe sur le réseau. Sans root direct et avec blocage bruteforce, le pirate s’épuise tandis qu’un mot de passe robuste protège les comptes restants |
 1c | Mises à jour régulières & scan de vulnérabilités (ex. Nessus) | Informatique
 1d | Sauvegardes régulières, système de monitoring, plan de reprise d’activité | Physique
 2 | DNSSEC, sécurisation de la configuration BIND | Informatique
