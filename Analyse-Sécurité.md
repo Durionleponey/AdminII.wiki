@@ -230,9 +230,9 @@ Contre-ref | Contre-mesure | Catégorie | Explication / justification |
 6 | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC | Informatique | TLS chiffre le transport donc personne ne lit en clair |
 7a | DNSSEC,  sécurisation BIND, surveillance des requêtes | Informatique | La zone authentifiée sécurise et empêche le cache poisoning et les métriques volume détectent l’attaque DNS |
 7b | Surveillance, redémarrage automatique, limitation des requêtes | Informatique | Le service redémarre dès la panne PHP. La limite de requêtes freine l'attaque DDoS.
-8 | Mise en place de SPF, DKIM & DMARC | Informatique
-9 | Vérifications régulières, supervision DNS | Informatique 
-10 | Backups multi-supports automatisés et testés, ne pas travailler avec sudo, moindre privilège | Personnes
+8 | Mise en place de SPF, DKIM & DMARC | Informatique | Ces mécanismes authentifient les emails envoyés depuis le domaine, empêchant leur usurpation (phishing, spam) |
+9 | Vérifications régulières, supervision DNS | Informatique | Assure que la configuration DNS reste conforme et détecte toute altération |
+10 | Backups multi-supports automatisés et testés, ne pas travailler avec sudo, moindre privilège | Personnes | Limiter l'usage de sudo pour éviter des erreurs, et tester les sauvegardes garantit leur fiabilité en cas de besoin. |
 11 | Chiffrement des mails | Informatique | Le contenu reste privé sans la clé du destinataire donc l’espionnage échoue |
 12 | Filtrage des mails internes & authentification SMTP | Informatique | L’authentification prouve l’expéditeur et préserve la réputation + Le filtrage stoppe les envois suspects |
 13 | Hash, signature, contrôle de version, sauvegardes vérifiées | Informatique | Chaque fichier est signé et versionné, toute altération est visible et réversible |
