@@ -217,37 +217,30 @@ Ces contre-mesures peuvent être classées selon trois grandes catégories : **l
 
 ---
 
-## **Contre-mesures sur les personnes**
-La sécurité passe avant tout par la sensibilisation et la bonne formation des utilisateurs et administrateurs. Il est donc nécessaire de :
-- Mettre en place une **politique stricte sur les mots de passe** (longueur minimale, complexité, changement régulier).
-- **Sensibiliser aux risques de phishing**, notamment pour les services de messagerie.
-- Former les utilisateurs aux **bonnes pratiques d’administration** (connexion en SSH uniquement avec des clés, ne pas utiliser le compte root, etc.).
-- Documenter les procédures de sauvegarde, de restauration et d’intervention en cas d’incident.
+Contre-ref | Contre-mesure | Catégorie
+-- | -- | --
+1a | Authentification par clé SSH + mot de passe, rotation régulière du mot de passe | Informatique
+1b | Authentification par clé SSH, désactivation du compte root, Fail2Ban, mot de passe robuste | Informatique
+1c | Mises à jour régulières & scan de vulnérabilités (ex. Nessus) | Informatique
+1d | Sauvegardes régulières, système de monitoring, plan de reprise d’activité | Physique
+2 | DNSSEC, sécurisation de la configuration BIND | Informatique
+3a | Échappement des entrées, utilisation d’un ORM | Informatique
+3b | Échappement des entrées, utilisation d’un ORM | Informatique
+4 | Sauvegarde automatique + export régulier hors site | Physique
+5 | Hachage des données sensibles (mots de passe, CB) | Informatique
+6 | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC | Informatique
+7a | DNSSEC,  sécurisation BIND, surveillance des requêtes | Informatique
+7b | Surveillance, redémarrage automatique, limitation des requêtes | Informatique
+8 | Mise en place de SPF, DKIM & DMARC | Informatique
+9 | Vérifications régulières, supervision DNS | Informatique
+10 | Backups multi-supports automatisés et testés, ne pas travailler avec sudo, moindre privilège | Personnes
+11 | Chiffrement des mails | Informatique
+12 | Filtrage des mails internes & authentification SMTP | Informatique
+13 | Hash, signature, contrôle de version, sauvegardes vérifiées | Informatique
+14 | Gestion automatique des certificats (Let’s Encrypt), surveillance TLS/SSL | Informatique
+15 | Permissions strictes (lecture seule, etc.) | Informatique
+16 | Veille technologique, mises à jour régulières, outils de gestion de vulnérabilités | Personnes
 
----
-
-## **Contre-mesures sur les éléments physiques**
-- Restreindre l’**accès physique aux machines** (VPS).
-- Posséder plusieurs VPS chez différents fournisseurs et sur différents sites (ex. : incident de type incendie chez OVH).
-
----
-
-## **Contre-mesures sur les éléments informatiques**
-La majorité des contre-mesures concerne les machines, les logiciels et les services réseau :
-- **VPS** :
-  - Activation du **pare-feu (UFW)**.
-  - Désactivation du login root, **authentification par clé SSH**, installation de **Fail2ban**.
-- **DNS** :
-  - Sécurisation de la configuration de BIND ou Unbound, application de **DNSSEC**.
-  - Surveillance des fichiers de zone et journalisation.
-- **Web et base de données** :
-  - Validation et échappement des entrées utilisateur.
-  - Configuration correcte des permissions sur la base de données (utilisateur avec accès limité).
-  - Sécurisation des accès à phpMyAdmin, si utilisé.
-- **Mail** :
-  - Mise en place de **TLS**, **SPF**, **DKIM** et **DMARC**.
-  - Filtrage des ports inutiles (par ex. : SMTP ouvert uniquement si nécessaire).
-  - Surveillance des journaux pour détecter les abus ou erreurs.
 
 ---
 
