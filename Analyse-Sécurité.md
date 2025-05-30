@@ -89,17 +89,17 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **2. Base de données**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
-| C | Données non chiffrées | Vol & lecture possible directement sans protection des données sensibles si injection SQL / dump de la db | Exploitation de données sensible de l'utilisateur en cas de dataleak
-| I | Absence de validation des entrées | Injection SQL, altération des données | Utilisation d’injections pour exécuter du code malveillant côté client
-| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne, d'erreur ou d’attaque | Perte des données importantes ou altération des données utilisateur, obligeant à des actions fastidieuses comme la reconfiguration du compte
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
+| C | Données non chiffrées | Vol & lecture possible directement sans protection des données sensibles si injection SQL / dump de la db | Exploitation de données sensible de l'utilisateur en cas de dataleak | 5 |
+| I | Absence de validation des entrées | Injection SQL, altération des données | Utilisation d’injections pour exécuter du code malveillant côté client | 3b |
+| D | Pas de réplication ni de sauvegarde | Perte totale en cas de panne, d'erreur ou d’attaque | Perte des données importantes ou altération des données utilisateur, obligeant à des actions fastidieuses comme la reconfiguration du compte | 10 |
 
 ---
 
 ## **3. Service mail**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Mails envoyés sans chiffrement | Interception des communications | Espionnage, récupération d’informations confidentielles
 | I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing)
 | D | Serveur SMTP ouvert ou mal sécurisé | Utilisé comme relais de spam, risque de blacklistage | Perte de réputation du domaine, interruption du service
@@ -107,8 +107,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **4. Réputation de l’organisation**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique | Perte de client, perte financière
 | I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) | Perte de client, perte financière
 | D | Pannes fréquentes, services inaccessibles (web, mail, DNS) | Utilisateurs mécontents, mauvaise réputation en ligne | Perte de client, perte financière
@@ -116,16 +116,16 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **5. Sauvegardes**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable | Propagation d’erreurs dans les systèmes & Risque de sécurité
 | D | Sauvegardes absentes ou non testées | Perte définitive de données après incident | Perte des données importantes ou altération des données utilisateur
 
 
 ## **6. Zone DNS**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Zone DNS modifiable sans authentification forte, sans DNSSEC | Redirection malveillante des noms de domaine | Détournement du DNS pour rediriger les utilisateurs
 | I | Modification non autorisée des enregistrements | Empoisonnement DNS | Détournement du DNS pour rediriger les utilisateurs
 | D | Serveur DNS mal configuré ou vulnérable | Rupture du service DNS | Indisponibilité du site web
@@ -133,8 +133,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **7. Serveur VPS**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur | Piratage du VPS via un mot de passe SSH faible
 | I | Système d’exploitation ou services non mis à jour | Altération ou compromission via vulnérabilité connue | Piratage du VPS par exploitation d’une faille non corrigée
 | D | Serveur VPS hors service | Indisponibilité totale du serveur |
@@ -142,8 +142,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **8. Comptes utilisateurs**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Absence de contrôle des accès | Usurpation ou modification de privilèges | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients
 | D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de demandes de réinitialisation | Indisponibilité du site web
@@ -151,8 +151,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **9. Certificats TLS/SSL**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Certificats TLS/SSL expirés | Risque d’attaque de type MITM (man-in-the-middle) & gros warning sur le navigateur du client, créant de la confusion et de la méfiance | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 | I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 | D | Erreur de configuration (ex : HTTPS désactivé) | Site considéré comme non sécurisé, perte de trafic | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
@@ -160,8 +160,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **10. Service web (Apache/Nginx)**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Mauvaise configuration SSL | Interception du trafic (MITM) | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 | I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients
 | D | Failles non corrigées (DoS via HTTP, CVE connues) | Indisponibilité du site | Piratage du VPS par exploitation d’une faille non corrigée
@@ -169,8 +169,8 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **11. Code source des sites web**
-| # | Vulnérabilités | Menaces | Risque associé | 
-|-----|----------------|---------|---------|
+| # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
+|-----|----------------|---------|---------|----|
 | C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) | Piratage du VPS via divulgation de clé de connexion ou du mot de passe
 | I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs | Utilisation d’injections pour leak des données & Utilisation d’injections pour exécuter du code malveillant côté client
 | D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service | Problème de stabilité, mauvaise expérience utilisateur, service non disponible
