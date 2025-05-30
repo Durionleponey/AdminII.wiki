@@ -79,7 +79,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 
 ## **1. Accès SSH**
 | # | Vulnérabilités | Menaces | Risque associé | Code Ref. Analyse des risques
-|-----|----------------|---------|---------|--------|
+|-----|----------------|---------|---------|----|
 | C | Connexions autorisées avec clé ou avec mot de passe | Divulgation de clé de connexion ou du mot de passe | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise, Indisponibilité du service suite à une intrusion non autorisée | 1a 
 | I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions | Effacement accidentel des données utilisateurs, panne de service | 10 |
 | D | Port SSH exposé sans protection | Tentatives de connexion non voulues, déni de service, brut force sans limite | Saturation du service SSH, panne partielle ou totale du serveur, Indisponibilité du service suite à une intrusion non autorisée (brut force) | 1b |
