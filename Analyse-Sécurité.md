@@ -78,9 +78,6 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **1. Accès SSH**
-
-
-
 | CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Connexions autorisées avec clé ou avec mot de passe | Divulgation de clé de connexion ou du mot de passe | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise, Indisponibilité du service suite à une intrusion non autorisée |
@@ -178,7 +175,6 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs | Utilisation d’injections pour leak des données & Utilisation d’injections pour exécuter du code malveillant côté client
 | D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service | Problème de stabilité, mauvaise expérience utilisateur, service non disponible
 
-# **3. Analyse des risques**
 
 # **3. Analyse des risques**
 
@@ -190,13 +186,13 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 2  | Détournement du DNS pour rediriger les utilisateurs | Moyenne | Fort (redirection vers un faux site) | Élevé | DNSSEC, sécurisation de la configuration BIND |
 | 3a | Utilisation d’injections pour leak des données | Moyenne | Extrême | Élevé | Échappement des entrées, utilisation d’un ORM |
 | 3b | Utilisation d’injections pour exécuter du code malveillant côté client | Moyenne | Extrême (perte de confiance, réputation, poursuites) | Élevé | Échappement des entrées, utilisation d’un ORM |
-| 5  | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique + export régulier hors site |
-| 9  | Exploitation de données sensibles en cas de dataleak | Moyenne | Extrême (perte de confiance, poursuites) | Élevé | Hachage des données sensibles (mots de passe, CB) |
-| 4  | Fuite de mails due à une mauvaise configuration SMTP | Faible  | Moyen (perte de confidentialité) | Moyen | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
-| 6a | Indisponibilité du site web (attaque DNS) | Faible  | Fort | Moyen | DNSSEC, sécurisation BIND, surveillance des requêtes |
-| 6b | Indisponibilité du site web (DDoS ou crash PHP) | Faible  | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
-| 7  | Usurpation d’identité via faux mails (spam/phishing) | Faible  | Haut | Moyen | Mise en place de SPF, DKIM et DMARC |
-| 8  | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
+| 4  | Perte de données de la base due à un crash du VPS | Moyenne | Fort | Élevé | Sauvegarde automatique + export régulier hors site |
+| 5  | Exploitation de données sensibles en cas de dataleak | Moyenne | Extrême (perte de confiance, poursuites) | Élevé | Hachage des données sensibles (mots de passe, CB) |
+| 6  | Fuite de mails due à une mauvaise configuration SMTP | Faible  | Moyen (perte de confidentialité) | Moyen | Configuration stricte Postfix/Dovecot, TLS, SPF/DKIM/DMARC |
+| 7a | Indisponibilité du site web (attaque DNS) | Faible  | Fort | Moyen | DNSSEC, sécurisation BIND, surveillance des requêtes |
+| 7b | Indisponibilité du site web (DDoS ou crash PHP) | Faible  | Fort (site inaccessible, perte d’image) | Moyen | Surveillance, redémarrage automatique, limitation des requêtes |
+| 8  | Usurpation d’identité via faux mails (spam/phishing) | Faible  | Haut | Moyen | Mise en place de SPF, DKIM et DMARC |
+| 9  | Mauvaise configuration DNS rendant les services inaccessibles | Moyenne | Moyen | Moyen | Vérifications régulières, supervision DNS |
 | 10 | Perte ou altération de données importantes | Moyenne | Moyen | Moyen | Backups multi-supports automatisés et testés |
 | 11 | Espionnage via service mail non chiffré | Moyenne | Moyen | Moyen | Chiffrement des mails |
 | 12 | Perte de réputation du domaine / interruption de service | Moyenne | Moyen | Moyen | Filtrer les mails internes & authentification SMTP |
