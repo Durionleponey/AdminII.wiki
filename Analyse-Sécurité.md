@@ -26,7 +26,7 @@ Pour chaque conteneur, nous avons :
 Nous pouvons aussi voir les différents réseaux qui isolent les communications des conteneurs.
 Le premier, **Zone DMZ**, permet la communication entre DNS, Nginx et PHP.
 Le deuxième, **Zone DB**, permet la communication entre PHP et MariaDB.
-Cette organisation permet à nos services sensibles (MariaDB) d’être plus isolés et de ne pas être directement ouverts sur la machine à porté de vulnérabilité.
+Cette organisation permet à nos services sensibles (MariaDB) d’être plus isolés et de ne pas être directement ouverts sur la machine à portée de vulnérabilité.
 
 En ce qui concerne **MailServer**, il ne nécessite pas de communication avec les autres conteneurs. Il est donc isolé.
 
