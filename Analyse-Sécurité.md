@@ -148,7 +148,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |Exploitation de données sensible de l'utilisateur en cas de dataleak
-| I | Absence de contrôle des accès | Usurpation ou modification de privilèges | 
+| I | Absence de contrôle des accès | Usurpation ou modification de privilèges | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients
 | D | Absence de système de réinitialisation fiable | Utilisateur bloqué ou abus possible via spam de demandes de réinitialisation | Indisponibilité du site web
 
 ---
@@ -174,9 +174,9 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ## **11. Code source des sites web**
 | CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) | 
-| I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs |
-| D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service | 
+| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) | Piratage du VPS via divulgation de clé de connexion ou du mot de passe
+| I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs | Utilisation d’injections pour leak des données & Utilisation d’injections pour exécuter du code malveillant côté client
+| D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service | Problème de stabilité, mauvaise expérience utilisateur, service non disponible
 
 # **3. Analyse des risques**
 
@@ -201,6 +201,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 13 | Absence de vérification d’intégrité des données | Propagation d’erreurs dans les systèmes, exécution de données altérées, risques de sécurité | Faible | Moyen | Moyen | Mettre en place des mécanismes d’intégrité (hash, signature, contrôle de version, sauvegardes vérifiées)
 | 14 | Données non chiffrées en raison d’une mauvaise configuration ou de certificats expirés | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place une gestion automatique des certificats (Let’s Encrypt, Certbot), surveiller leur expiration, vérifier régulièrement la configuration TLS/SSL
 | 15 | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients à cause d'une modification des fichiers de configuration du a des droits mal géré en cas de compromission du serveur web | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place un système de permissions strictes exemple :ro
+| 16 | Instabilité du service causée par des dépendances obsolètes ou non maintenues | Problèmes de stabilité, mauvaise expérience utilisateur, indisponibilité du service | Faible | Moyen | Moyen | Mettre en place une gestion rigoureuse des dépendances : veille technologique, mises à jour régulières, outils de gestion de vulnérabilités
 
 
 
