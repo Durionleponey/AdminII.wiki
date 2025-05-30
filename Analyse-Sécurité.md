@@ -81,7 +81,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 
 
 
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Connexions autorisées avec clé ou avec mot de passe | Divulgation de clé de connexion ou du mot de passe | Accès non autorisé au VPS, fuite de données, confidentialité des utilisateurs compromise, Indisponibilité du service suite à une intrusion non autorisée |
 | I | Mauvais contrôle des accès / sudo | Perte du contrôle des permissions | Effacement accidentel des données utilisateurs, panne de service |
@@ -92,7 +92,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **2. Base de données**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Données non chiffrées | Vol & lecture possible directement sans protection des données sensibles si injection SQL / dump de la db | Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Absence de validation des entrées | Injection SQL, altération des données | Utilisation d’injections pour exécuter du code malveillant côté client
@@ -101,7 +101,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **3. Service mail**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Mails envoyés sans chiffrement | Interception des communications | Espionnage, récupération d’informations confidentielles
 | I | Mauvaise configuration SPF/DKIM/DMARC | Falsification de mails | Usurpation d'identité via l'envoi de faux mails (SPAM, phishing)
@@ -110,7 +110,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **4. Réputation de l’organisation**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Fuite de données sensibles (utilisateurs, mails, mots de passe) | Perte de confiance des utilisateurs, impact médiatique | Perte de client, perte financière
 | I | Défiguration du site web, envoi de mails frauduleux | L’image de l’organisation est associée à des activités malveillantes (phishing, escroquerie) | Perte de client, perte financière
@@ -119,7 +119,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **5. Sauvegardes**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Sauvegardes non chiffrées ou stockées localement | Accès non autorisé ou vol | Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Aucune vérification d’intégrité | Données altérées sans possibilité de restauration fiable | Propagation d’erreurs dans les systèmes & Risque de sécurité
@@ -127,7 +127,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 
 
 ## **6. Zone DNS**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Zone DNS modifiable sans authentification forte, sans DNSSEC | Redirection malveillante des noms de domaine | Détournement du DNS pour rediriger les utilisateurs
 | I | Modification non autorisée des enregistrements | Empoisonnement DNS | Détournement du DNS pour rediriger les utilisateurs
@@ -136,7 +136,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **7. Serveur VPS**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Mots de passe faibles du compte administrateur VPS | Prise de contrôle du serveur | Piratage du VPS via un mot de passe SSH faible
 | I | Système d’exploitation ou services non mis à jour | Altération ou compromission via vulnérabilité connue | Piratage du VPS par exploitation d’une faille non corrigée
@@ -145,7 +145,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **8. Comptes utilisateurs**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Mots de passe stockés en clair ou trop faibles | Vol d’identité, accès non autorisé |Exploitation de données sensible de l'utilisateur en cas de dataleak
 | I | Absence de contrôle des accès | Usurpation ou modification de privilèges | 
@@ -154,7 +154,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **9. Certificats TLS/SSL**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Certificats TLS/SSL expirés | Risque d’attaque de type MITM (man-in-the-middle) & gros warning sur le navigateur du client, créant de la confusion et de la méfiance | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
 | I | Mauvaise gestion du renouvellement ou usage inadapté | Dégradation de la confiance des utilisateurs | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
@@ -163,20 +163,20 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 ---
 
 ## **10. Service web (Apache/Nginx)**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
 | C | Mauvaise configuration SSL | Interception du trafic (MITM) | Perte de confiance chez le client ou client en danger à cause de le non encryptions des données.
-| I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu |
-| D | Failles non corrigées (DoS via HTTP, CVE connues) | Indisponibilité du site |
+| I | Mauvaise configuration des permissions | Défigurations, attaques sur le contenu | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients
+| D | Failles non corrigées (DoS via HTTP, CVE connues) | Indisponibilité du site | Piratage du VPS par exploitation d’une faille non corrigée
 
 ---
 
 ## **11. Code source des sites web**
-| CIA | Vulnérabilités | Menaces | Risque associé | 
+| CID | Vulnérabilités | Menaces | Risque associé | 
 |-----|----------------|---------|---------|
-| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) |
+| C | Dépôt public ou exposé par erreur | Révélation d’informations sensibles (mots de passe, configurations) | 
 | I | Failles de sécurité dans le code | Modification du site ou attaque contre les utilisateurs |
-| D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service |
+| D | Dépendances obsolètes ou non maintenues | Plantage ou indisponibilité du service | 
 
 # **3. Analyse des risques**
 
@@ -200,6 +200,7 @@ L’analyse ci-dessous repose sur les biens identifiés à l’étape précéden
 | 12 | Perte de réputation du domaine, interruption du service | Moyenne | Moyen | Moyen | filtre mails destinés à votre domaine uniquement & authentification SMTP |
 | 13 | Absence de vérification d’intégrité des données | Propagation d’erreurs dans les systèmes, exécution de données altérées, risques de sécurité | Faible | Moyen | Moyen | Mettre en place des mécanismes d’intégrité (hash, signature, contrôle de version, sauvegardes vérifiées)
 | 14 | Données non chiffrées en raison d’une mauvaise configuration ou de certificats expirés | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place une gestion automatique des certificats (Let’s Encrypt, Certbot), surveiller leur expiration, vérifier régulièrement la configuration TLS/SSL
+| 15 | Perte d’intégrité du site, compromission de l’image de l’entreprise, risque pour la sécurité des clients à cause d'une modification des fichiers de configuration du a des droits mal géré en cas de compromission du serveur web | Perte de confiance des clients, exposition de données sensibles | Faible | Moyen | Moyen | Mettre en place un système de permissions strictes exemple :ro
 
 
 
