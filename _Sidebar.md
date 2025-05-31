@@ -13,8 +13,7 @@
 
 
 ## 2. 🛠️ Annalyse & TroubleShooting
-- [TroubleShooting - Dudley](https://github.com/dudleydehenau/AdminII/wiki/Rapport-TroubleShooting)
-- [[WIP]TroubleShooting - Robin](https://github.com/dudleydehenau/AdminII/wiki/Rapport-TroubleShooting-Robin)
+- [TroubleShooting](https://github.com/dudleydehenau/AdminII/wiki/Rapport-TroubleShooting)
 - [Analyse Sécurité](https://github.com/dudleydehenau/AdminII/wiki/Analyse-S%C3%A9curit%C3%A9)
 
 ## 3. 💡 Méthodologie
