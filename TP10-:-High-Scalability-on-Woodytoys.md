@@ -69,7 +69,7 @@ server {
 ```
 
 
-# 📨 2. Communication Asynchrone
+#2. Communication Asynchrone
 
 ###  Mise en place de RabbitMQ
 
