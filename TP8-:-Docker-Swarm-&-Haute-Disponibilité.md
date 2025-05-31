@@ -8,7 +8,7 @@ Avant de pouvoir déployer notre service sur le Swarm, il nous faut une image su
 
 On crée un petit fichier index.html
 
-html
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,38 +20,46 @@ html
     <p>Version 1.0</p>
 </body>
 </html>
+```
 
 qu'on lie à notre Dockerfile
 
-Dockerfile
+```Dockerfile
 
 FROM nginx:1.25.4
 
 COPY ./index.html /usr/share/nginx/html/index.html
+```
 
 Et on peut contruire l'image
 
-Bash
+```Bash
 
 docker build -t votre_user_dockerhub/mon-app-swarm:1.0 .
+```
 
 Un petit test en local pour vérifier que tout fonctionne comme prévu:
-Bash
+
+```Bash
 
 docker run -d -p 8081:80 votre_user_dockerhub/mon-app-swarm:1.0
+```
 
 1.2. Publication de l'image sur Docker Hub
 
 Une fois l'image construite et testée on se connecte sur Docker Hub et l'on y push notre image.
 
-Bash
+```Bash
 
 docker login
+```
 
 Puis, on pousse notre image :
-Bash
+
+```Bash
 
 docker push votre_user_dockerhub/mon-app-swarm:1.0
+```
 
 On a vérifié sur l'interface web de Docker Hub que notre image était bien présente. Pour s'assurer qu'elle était accessible depuis "n'importe où", on l'a testée en la tirant depuis notre second VPS 
 
@@ -60,34 +68,40 @@ On a vérifié sur l'interface web de Docker Hub que notre image était bien pr�
 2.1. Initialisation du Swarm
 
 Sur notre premier VPS, que nous avons désigné comme manager initial, on lance la commande :
-Bash
+```Bash
 
 docker swarm init --advertise-addr 192.168.1.200
+```
 
 Et on exécute sur les autres vps la commande qui est retournée
 
-Bash
+```Bash
 
 docker swarm join --token <TOKEN_RECUPERE> <IP_DU_VPS_MANAGER>:2377
+```
 
 Docker info pour vérifier que tout fonctionne :
 
 
 2.2. Gestion des Nœuds
 
+```Bash
 docker node ls
+```
 
 2.3. Docker Service : Notre application en action !
 
 On a créé notre service web en utilisant l'image poussée précédemment sur Docker Hub. On le réplique deux fois pour qu'il tourne sur nos deux VPS :
-Bash
+```Bash
 
 docker service create --name mon-web-service -p 8080:80 --replicas 2 votre_user_dockerhub/mon-app-swarm:1.0
+```
 
 Pour voir où tournent nos conteneurs (les "tâches" du service) :
-Bash
+```Bash
 
 docker service ps mon-web-service
+```
 
 On peut aussi vérifier avec docker ps sur chaque VPS.
 La publication des ports se fait sur tous les nœuds du Swarm grâce au "routing mesh". On peut donc accéder à notre service via http://192.168.1.200:8080 et http://192.168.1.201:8080.
@@ -95,18 +109,20 @@ La publication des ports se fait sur tous les nœuds du Swarm grâce au "routing
 4.Mise à jour d'un service
 
 Redimentionnement :
-Bash
+```Bash
 
-docker service scale mon-web-service=3 # Puis scale à 1, etc.
+docker service scale mon-web-service=3
+```
 
 Mise a jour de l'image :
 
     Modifié index.html
-    Reconstruit l'image avec un nouveau tag : votre_user_dockerhub/mon-app-swarm:2.0.
+    Reconstruit l'image avec un nouveau tag : ciran0_dockerhub/mon-app-swarm:2.0.
     Poussé cette nouvelle version sur Docker Hub. 
 
-bash
+```bash
     docker service update --image votre_user_dockerhub/mon-app-swarm:2.0 mon-web-service
+```
 
     Swarm effectue une mise à jour progressive (rolling update) évite les interruptions.
 
