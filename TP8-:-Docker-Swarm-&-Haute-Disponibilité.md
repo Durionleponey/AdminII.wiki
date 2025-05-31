@@ -45,6 +45,8 @@ Un petit test en local pour vérifier que tout fonctionne comme prévu:
 docker run -d -p 8081:80 votre_user_dockerhub/mon-app-swarm:1.0
 ```
 
+![shot_1748697077](https://github.com/user-attachments/assets/f92713fe-1e61-4001-983b-68c04485a3b7)
+
 1.2. Publication de l'image sur Docker Hub
 
 Une fois l'image construite et testée on se connecte sur Docker Hub et l'on y push notre image.
@@ -73,14 +75,21 @@ Sur notre premier VPS, que nous avons désigné comme manager initial, on lance 
 docker swarm init --advertise-addr 192.168.1.200
 ```
 
+![shot_1748699381](https://github.com/user-attachments/assets/c3191cfd-8a3b-4951-b4f4-d71340e277c7)
+
+
 Et on exécute sur les autres vps la commande qui est retournée
 
 ```Bash
 
 docker swarm join --token <TOKEN_RECUPERE> <IP_DU_VPS_MANAGER>:2377
 ```
+![shot_1748699424](https://github.com/user-attachments/assets/912fe7fe-a88b-4b20-9a0b-53605bab9ac4)
+
+
 
 Docker info pour vérifier que tout fonctionne :
+![shot_1748699714](https://github.com/user-attachments/assets/5bd7cb73-66cf-4f7a-83f3-86893fa3ceee)
 
 
 2.2. Gestion des Nœuds
@@ -88,6 +97,7 @@ Docker info pour vérifier que tout fonctionne :
 ```Bash
 docker node ls
 ```
+![shot_1748699765](https://github.com/user-attachments/assets/31dae161-3ea6-418a-88aa-d528d1f815ce)
 
 2.3. Docker Service : Notre application en action !
 
@@ -114,6 +124,11 @@ Redimentionnement :
 docker service scale mon-web-service=3
 ```
 
+![shot_1748701188](https://github.com/user-attachments/assets/f6b80804-e959-4c6e-b719-d5c2e627fd65)
+
+![shot_1748701244](https://github.com/user-attachments/assets/1fc52afc-ffe8-4975-bbd5-cf6d579c6c03)
+
+
 Mise a jour de l'image :
 
     Modifié index.html
@@ -125,6 +140,7 @@ Mise a jour de l'image :
 ```
 
     Swarm effectue une mise à jour progressive (rolling update) évite les interruptions.
+![shot_1748701768](https://github.com/user-attachments/assets/ecd77e16-411b-44fd-9ef5-970748e80a60)
 
 5.Test de résilience
 
