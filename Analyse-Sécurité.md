@@ -13,11 +13,6 @@ Et un pare-feu installé directement sur l’hôte.
 
 ![rect193](https://github.com/user-attachments/assets/7c0308dc-8fee-4163-85f7-b1f82600c9a2)
 
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/d36aa867-13ea-4a8d-b26e-ef2993bea865" alt="Shéma Réseaux VPS" width="300">
-</p>
-
 ### Description du schéma
 Le schéma représente un VPS et les services (conteneurs Docker) qu'il héberge.
 Pour chaque conteneur, nous avons :
