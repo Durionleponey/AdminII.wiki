@@ -302,6 +302,20 @@ La sécurité ne peut pas être assurée à 100 %, il faut donc mettre en place 
 
 ---
 
+## **Risques résiduels**
+
+
+Risque identifié | Raison du non-traitement | Type | Réf. Analyse sécurité |
+-- | -- | -- | -- |
+Vulnérabilité aux attaques 0-day sur certains logiciels | Dépendance aux correctifs éditeur | Risques inconnus | 1c, 16 |
+Déni de service distribué (DDoS) massif (donc contournement du fail2ban) | Coût élevé d'une protection anti-DDoS dédiée | Risques connus mais non traités | 1b, 7b |
+Risque d'erreur humaine sur les configurations critiques | Complexité technique élevée et personnel limité | Risques connus mais non traités | 10, 15 |
+
+
+
+---
+
+
 ## **Détection des incidents**
 Pour pouvoir réagir à une attaque, encore faut-il être capable de la **détecter rapidement**. Cela passe par :
 - **La supervision des services critiques** (web, base de données, DNS, mail, etc.) via des outils comme **Prometheus** et des tableaux de bord Grafana.
