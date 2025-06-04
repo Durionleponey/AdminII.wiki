@@ -323,7 +323,23 @@ Pour pouvoir réagir à une attaque, encore faut-il être capable de la **détec
 - **La mise en place de systèmes de détection d’intrusion**, comme **Snort** ou **Suricata**, pouvant alerter sur des comportements réseau anormaux.
 - **Des alertes automatisées** (email, SMS, webhook) dès qu’un seuil critique est dépassé (ex. : trop de connexions SSH échouées, usage CPU/disque anormal, etc.).
 
+
 ---
+
+## **Objectifs de continuité (RTO / RPO)**
+
+Compte tenu de l’importance critique des services proposés par l’entreprise (services web, mail et bases de données), ainsi que du niveau de tolérance défini face aux interruptions ou aux pertes de données :
+
+- **RTO (Recovery Time Objective)** : 2 heures
+- **RPO (Recovery Point Objective)** : 1 heure
+
+## **Mesures techniques mises en place**
+
+- **Sauvegardes automatisées et régulières** : Sauvegardes horaires permettant d’atteindre le RPO souhaité.
+- **Snapshot de conteneurs (Docker)** : Sauvegardes rapides assurant une restauration efficace pour respecter le RTO.
+- **Monitoring proactif** : Surveillance continue pour détecter rapidement les anomalies et déclencher les procédures de reprise.
+- **Documentation et plan de reprise d'activité clair** : Procédures testées et documentées pour garantir une restauration dans le délai imposé par le RTO.
+
 
 ## **Réaction aux incidents**
 Une fois l’attaque détectée, une **réponse rapide et coordonnée** est nécessaire pour limiter les dégâts :
