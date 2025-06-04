@@ -11,7 +11,7 @@ L'infrastructure analysée est composée de 6 éléments :
 
 Et un pare-feu installé directement sur l’hôte.
 
-![rect193](https://github.com/user-attachments/assets/7c0308dc-8fee-4163-85f7-b1f82600c9a2)
+![admin_diag](https://github.com/user-attachments/assets/ccec5238-2247-4fc0-939b-eb0c0c0bbf1e)
 
 ### Description du schéma
 Le schéma représente un VPS et les services (conteneurs Docker) qu'il héberge.
