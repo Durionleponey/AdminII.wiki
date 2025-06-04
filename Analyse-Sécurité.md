@@ -14,28 +14,32 @@ Et un pare-feu installé directement sur l’hôte.
 ![admin_diag](https://github.com/user-attachments/assets/ccec5238-2247-4fc0-939b-eb0c0c0bbf1e)
 
 ### Description du schéma
+
 Le schéma représente un VPS (VPS1 55.36.180.56) et les services (conteneurs Docker) qu'il héberge.
-Pour chqaue conteneur nous avons : 
+Pour chaque conteneur, nous avons :
+
 * Son FQDN
 * Ses ports ouverts et publiés
-* son nom de conteneur et le version de l'image utilisée
-* Son adddresse IP interne au sein de l'environement docker
+* Son nom de conteneur et la version de l'image utilisée
+* Son adresse IP interne au sein de l'environnement Docker
 
 Les services conteneurisés sur VPS1 sont :
-* Serveur Web (Nginx) : Agit comme reverse proxy et sert le contenu web
-* Application PHP (PHP-FPM) : Exécute la buisness logic des site web
-* Base de données (MariaDB) : Stock les données des applications
-* Serveur DNS (Bind9) : Gère les résolutions de noms de domaine pour i2-6.ephec-ti.be.
-* Serveur Mail (Docker-mailserver) : Gère les e-mails
 
-Pour les réseaux nous avons :
-* dmz_net (172.18.x.x) qui assure la communication entre le serveur web et l'application PHP. Ce réseau est destinée aux services exposés et aux requètes externes.
-* db_net (172.19.x.x) qui sert à isoler la base de données, seul l'application PHP peut y accéder. Cela sert à protéger la base de données en limitant la surface d'attaque.
-* Le serveur DNS (172.17.0.2) et le serveur mail (172.20.0.2) sont sur leurs propres sous réseaux et connectés grâce à des ports hôtes. Leur isolation permet d'augmenter la sécurité du réseau.
+* Serveur Web (Nginx) : agit comme reverse proxy et sert le contenu web
+* Application PHP (PHP-FPM) : exécute la business logic des sites web
+* Base de données (MariaDB) : stocke les données des applications
+* Serveur DNS (Bind9) : gère les résolutions de noms de domaine pour i2-6.ephec-ti.be
+* Serveur Mail (Docker-mailserver) : gère les e-mails
 
-Tous les conteneurs sont sur l'hôte VPS1 et est protégé par un firewall ufw. Ne permet l'entrée que du trafic destiné aux ports publiés par les services.
+Pour les réseaux, nous avons :
 
-Les VPS2 et VPS3 sont aussi connectés au réseau et protégé par ufw mais n'ébergent aucun services.
+* `dmz_net` (172.18.x.x) qui assure la communication entre le serveur web et l'application PHP. Ce réseau est destiné aux services exposés et aux requêtes externes.
+* `db_net` (172.19.x.x) qui sert à isoler la base de données ; seule l'application PHP peut y accéder. Cela permet de protéger la base de données en limitant la surface d'attaque.
+* Le serveur DNS (172.17.0.2) et le serveur mail (172.20.0.2) sont sur leurs propres sous-réseaux et connectés grâce à des ports hôtes. Leur isolation permet d'augmenter la sécurité du réseau.
+
+Tous les conteneurs sont sur l'hôte VPS1, qui est protégé par un pare-feu UFW. Seul le trafic destiné aux ports publiés par les services est autorisé en entrée.
+
+Les VPS2 et VPS3 sont aussi connectés au réseau et protégés par UFW, mais n'hébergent aucun service.
 
 # **1. Liste des biens à protéger**
 
@@ -309,11 +313,12 @@ La sécurité ne peut pas être assurée à 100 %, il faut donc mettre en place 
 ## **Risques résiduels**
 
 
-Risque identifié | Raison du non-traitement | Type | Réf. Analyse sécurité |
--- | -- | -- | -- |
-Vulnérabilité aux attaques 0-day sur certains logiciels | Dépendance aux correctifs éditeur | Risques inconnus | 1c, 16 |
-Déni de service distribué (DDoS) massif (donc contournement du fail2ban) | Coût élevé d'une protection anti-DDoS dédiée | Risques connus mais non traités | 1b, 7b |
-Risque d'erreur humaine sur les configurations critiques | Complexité technique élevée et personnel limité | Risques connus mais non traités | 10, 15 |
+
+Risque identifié | Raison du non-traitement | Type | Réf. Analyse sécurité | Impact potentiel | Mesures atténuantes en place
+-- | -- | -- | -- | -- | --
+Vulnérabilité 0-day | Dépendance aux correctifs éditeur | Risque inconnu | 1c, 16 | Prise de contrôle, fuite de données | Mises à jour régulières, scanner de vulnérabilités
+DDoS massif | Coût élevé d’une solution dédiée | Risque connu non traité | 1b, 7b | Indisponibilité des services | Fail2Ban, monitoring, alertes
+Erreur humaine (config critique) | Complexité technique + ressources limitées | Risque connu non traité | 10, 15 | Altération/défaillance de service critique | Documentation, validation manuelle, logs
 
 
 
@@ -330,37 +335,64 @@ Pour pouvoir réagir à une attaque, encore faut-il être capable de la **détec
 
 ---
 
-## **Objectifs de continuité (RTO / RPO)**
 
-Compte tenu de l’importance critique des services proposés par l’entreprise (services web, mail et bases de données), ainsi que du niveau de tolérance défini face aux interruptions ou aux pertes de données :
+## Objectifs de continuité (RTO / RPO)
 
-- **RTO (Recovery Time Objective)** : 2 heures
-- **RPO (Recovery Point Objective)** : 1 heure
+L’analyse des risques a mis en évidence plusieurs menaces critiques, notamment :
 
-## **Mesures techniques mises en place**
+* L’indisponibilité totale du serveur (risque 1d),
+* La perte ou corruption de la base de données (risque 4, 10),
+* L’interruption des services de messagerie ou DNS (risques 7a, 12),
+* L’exploitation d’une faille 0-day (risque 1c),
+* Les attaques DDoS (risque 7b),
+* Les erreurs humaines sur des configurations critiques (risque 10, 15).
 
-- **Sauvegardes automatisées et régulières** : Sauvegardes horaires permettant d’atteindre le RPO souhaité.
-- **Snapshot de conteneurs (Docker)** : Sauvegardes rapides assurant une restauration efficace pour respecter le RTO.
-- **Monitoring proactif** : Surveillance continue pour détecter rapidement les anomalies et déclencher les procédures de reprise.
-- **Documentation et plan de reprise d'activité clair** : Procédures testées et documentées pour garantir une restauration dans le délai imposé par le RTO.
+Afin de **garantir une continuité d'activité minimale** sans compromettre la qualité de service ni les données critiques, les **valeurs cibles suivantes** ont été définies :
 
-
-## **Réaction aux incidents**
-Une fois l’attaque détectée, une **réponse rapide et coordonnée** est nécessaire pour limiter les dégâts :
-- **Procédures claires et documentées** pour mobiliser les bonnes personnes rapidement (même en dehors des heures de travail).
-- **Isolation du système compromis** (ex. : couper temporairement un service web ou un accès SSH).
-- **Analyse de l’incident** pour comprendre la faille exploitée (analyse des logs, comparaison avec un état de référence, etc.).
-- **Communication interne** et externe si nécessaire (clients, fournisseur VPS…).
-- **Correction immédiate** : mise à jour, changement de mot de passe, modification des règles de pare-feu, etc.
+| Objectif                           | Définition                                   | Valeur retenue | Justification                                                                                                                                                             |
+| ---------------------------------- | -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RTO** (Recovery Time Objective)  | Temps maximum d’interruption acceptable      | **2 heures**   | Permet la remise en ligne d’un service web ou base en cas de panne via restauration de conteneurs et sauvegardes locales. Le risque 1d impose un temps de reprise rapide. |
+| **RPO** (Recovery Point Objective) | Période maximale de perte de données tolérée | **1 heure**    | L’analyse de risque (risques 4, 10) montre que la base de données est critique. Des sauvegardes horaires garantissent cette exigence.                                     |
 
 ---
 
-## **Récupération après incident**
-Une fois la menace stoppée, il faut **restaurer les services** le plus rapidement possible, avec un objectif de continuité d’activité :
-- **Utilisation d’infrastructures de secours**, si disponibles (serveur de sauvegarde, répliques DNS, second site web…).
-- **Restauration depuis une sauvegarde saine**, après s’être assuré que celle-ci n’est pas compromise.
-- **Vérification de l’intégrité** des données et des services restaurés.
-- **Suivi post-incident** : rapport d’analyse, identification des leçons à tirer, amélioration des défenses.
+## Mesures techniques mises en place pour atteindre ces objectifs
+
+| Mesure                                          | Description                                                                                  | Risques concernés |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------- |
+| **Sauvegardes automatisées toutes les heures**  | Dump de la base de données et des fichiers sensibles (config, web, mail) sur un volume isolé | 4, 5, 10          |
+| **Snapshots Docker réguliers**                  | Création de snapshots journaliers pour une restauration rapide des services applicatifs      | 1d, 16            |
+| **Monitoring proactif (Prometheus + Alerting)** | Détection des anomalies système (crash, charge CPU, logs suspects)                           | 1d, 7b, 11        |
+| **Test périodique des sauvegardes**             | Validation manuelle des fichiers de restauration pour éviter les mauvaises surprises         | 10, 13            |
+| **Documentation des procédures de reprise**     | Étapes claires pour relancer chaque conteneur à l’identique avec ses paramètres              | 1d, 10, 15        |
+
+---
+
+## Réaction aux incidents
+
+En cas de détection d’un incident, les **procédures suivantes sont appliquées**, conformément à l’analyse des risques :
+
+| Étape             | Action                                                                                            | Objectif                                          | Référence  |
+| ----------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------- |
+| **Détection**     | Surveillance automatique des logs système, échecs SSH, surcharges CPU, erreurs applicatives       | Déclencher une alerte avant dégradation critique  | 1b, 7b, 11 |
+| **Isolation**     | Mise hors ligne temporaire d’un conteneur ou fermeture de port via UFW                            | Éviter la propagation ou le maintien de l’attaque | 1c, 15     |
+| **Analyse**       | Vérification des journaux (auth.log, mail.log, syslog, etc.) et comparaison avec les snapshots    | Identifier la source de la compromission          | 1c, 10, 16 |
+| **Communication** | Information des intervenants techniques et, si nécessaire, des utilisateurs ou du prestataire VPS | Garantir la transparence et la coordination       | 4, 12      |
+| **Correction**    | Patch système, régénération de certificats, changement de mot de passe, reconfiguration service   | Stopper définitivement la faille                  | 1c, 14     |
+
+---
+
+## Récupération post-incident
+
+Une fois l’attaque contenue, les actions suivantes permettent une reprise rapide et fiable :
+
+| Étape                            | Action                                                                            | Risques couverts |
+| -------------------------------- | --------------------------------------------------------------------------------- | ---------------- |
+| **Restauration**                 | Réimportation des données depuis la dernière sauvegarde horaire saine (RPO ≤ 1 h) | 4, 10            |
+| **Redéploiement des conteneurs** | Utilisation des snapshots Docker avec fichiers de config versionnés               | 1d, 16           |
+| **Contrôle d’intégrité**         | Vérification post-restauration (hash, logs, accès web testés)                     | 13, 14           |
+| **Suivi post-incident**          | Rédaction d’un rapport d’analyse, plan d’amélioration, mise à jour des procédures | Tous             |
+
 
 ---
 
@@ -374,7 +406,7 @@ Une fois la menace stoppée, il faut **restaurer les services** le plus rapideme
 
 ---
 
-## **Exemple de mise en pratique (infrastructure VPS)**
+## **Mise en pratique (infrastructure VPS)**
 
 | Événement                     | Détection                              | Réaction                                                   | Récupération                                          |
 |------------------------------|-----------------------------------------|------------------------------------------------------------|------------------------------------------------------|
@@ -382,37 +414,64 @@ Une fois la menace stoppée, il faut **restaurer les services** le plus rapideme
 | Ransomware sur site web      | Alertes CPU/disque + logs suspects      | Isolation du conteneur/dossier, arrêt du service           | Restauration depuis une sauvegarde distante          |
 | Faille 0-day sur DNS BIND    | Annonce de CVE + scan régulier          | Application du patch, redémarrage contrôlé du service      | Vérification de l’intégrité des zones et des logs    |
 
-# **6. Amélioration continue**
 
-La gestion des risques et la sécurité informatique ne se limitent pas à une unique analyse. L'informatique évolue constamment : de nouvelles vulnérabilités apparaissent, les attaquants trouvent de nouvelles failles, et les infrastructures évoluent. C’est pourquoi l’analyse de sécurité doit s'**améliorer de manière continue**.
+# 6. **Amélioration continue et gestion post-incident**
 
-L’objectif :
-1. **S’assurer que les contre-mesures mises en place restent efficaces dans le temps**.
-2. **Identifier de nouvelles menaces ou faiblesses potentielles** avant qu’elles ne soient exploitées.
+## **Mise en pratique concrète de la gestion d'incident**
 
----
+Les incidents ci-dessous sont directement dérivés des **risques majeurs identifiés** dans l’analyse précédente (failles 0-day, erreurs humaines, DDoS, compromission SSH, etc.). Ils illustrent les **capacités de détection, réaction et reprise** de l’infrastructure VPS décrite.
 
-## **Cycle d'amélioration continue**
-
-Ce cycle peut être structuré autour de quatre étapes principales, inspirées de la méthode **PDCA** (Plan – Do – Check – Act) :
-
-- **Plan (Planifier)** : Évaluation régulière des besoins en sécurité, des nouveaux risques apparus, et définition des améliorations à apporter.  
-- **Do (Mettre en œuvre)** : Application des nouvelles mesures ou modifications nécessaires (ex : mise à jour de configurations, ajout d’une solution de monitoring).  
-- **Check (Vérifier)** : Audit des changements, test de l’efficacité des nouvelles mesures, vérification des logs, surveillance de l’activité réseau.  
-- **Act (Agir / Ajuster)** : Adaptation des procédures, mise à jour de la documentation, formation continue du personnel concerné.
+| Scénario d’incident                                           | Détection                                                            | Réaction                                                                       | Récupération                                                                                   |
+| ------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+|  **Compromission SSH** (risques 1a, 1b)                     | Alertes Fail2ban + échecs anormaux dans `auth.log`                   | Suspension du service SSH, révocation des clés, audit des comptes utilisateurs | Réactivation du service avec nouvelles clés SSH, rotation des mots de passe, renforcement UFW  |
+| 🧨 **Erreur humaine sur la base de données** (risques 10, 15) | Anomalies SQL dans les logs, données corrompues ou supprimées        | Mise hors ligne du conteneur PHP, rollback manuel                              | Restauration depuis le dernier dump validé (RPO = 1 h), vérification des droits et permissions |
+| **Attaque DDoS** (risque 7b)                               | Augmentation du trafic détectée via Prometheus + logs NGINX          | Blocage temporaire via UFW, activation du `rate limiting`                      | Retour à la normale surveillé, ajustement de la limite de connexions                           |
+| **Faille 0-day sur le DNS** (risques 1c, 16)              | Notification CERT + scan Nessus détectant une vulnérabilité critique | Application immédiate du correctif de sécurité, redémarrage contrôlé de BIND9  | Vérification de l’intégrité des zones DNS, consultation des logs                               |
 
 ---
 
-## **Moyens de mise en œuvre**
+## **Nécessité d’une amélioration continue**
 
-Pour garantir l’efficacité de cette amélioration continue, plusieurs moyens peuvent être mobilisés :
+L’analyse de risque a démontré que certains **risques résiduels persistent** malgré les contre-mesures déployées, notamment :
 
-- **Veille technologique active** : suivre les annonces de sécurité (CVE, CERT, éditeurs de logiciels), les publications spécialisées, et rester informé des nouvelles menaces (malwares, vulnérabilités critiques, etc.).
-- **Suivi du fonctionnement quotidien** : analyser les journaux systèmes, les alertes de sécurité et les comportements réseau pour détecter des signaux faibles d’attaque ou de dysfonctionnement.
-- **Audits réguliers** : réaliser des audits internes ou faire appel à des auditeurs externes pour tester la résilience des systèmes et identifier d’éventuelles failles non documentées.
-- **Tests de sécurité (Pentests)** : organiser ponctuellement des tests d’intrusion pour simuler les actions d’un attaquant et valider la robustesse des contre-mesures.
-- **Mise à jour des procédures et de la documentation** : chaque changement ou incident doit être noté, analysé, et intégré dans les procédures futures.
-- **Formation continue des équipes** : les administrateurs et utilisateurs doivent être régulièrement formés aux nouvelles pratiques de sécurité, aux nouveaux outils déployés, et aux évolutions du règlement interne.
+* Les **0-day** (risques inconnus, non maîtrisables),
+* Les **erreurs humaines** (inévitables dans une petite équipe),
+* Les **attaques DDoS massives** (protection dédiée non déployée).
+
+Pour faire face à ces menaces évolutives, l’infrastructure doit intégrer une **démarche d’amélioration continue**, garante de sa résilience dans le temps.
+
+Objectifs principaux :
+
+1. **S’assurer que les contre-mesures existantes restent efficaces.**
+2. **Détecter les nouvelles failles avant qu’elles ne soient exploitées.**
+
+---
+
+## **Mise en œuvre du cycle PDCA**
+
+Le modèle PDCA (Plan – Do – Check – Act) est appliqué à l’infrastructure analysée comme suit :
+
+| Phase                    | Objectif                                           | Mise en œuvre sur le VPS                                              |
+| ------------------------ | -------------------------------------------------- | --------------------------------------------------------------------- |
+| **Plan (Planifier)**     | Identifier les nouvelles menaces et points faibles | Veille CVE/CERT, revue de configuration, analyse des logs             |
+| **Do (Mettre en œuvre)** | Appliquer les mesures correctives ou préventives   | Mises à jour, reconfiguration BIND, activation de TLS strict          |
+| **Check (Vérifier)**     | Contrôler l'efficacité des changements             | Tests d'injection SQL, test de restauration, scans de vulnérabilités  |
+| **Act (Ajuster)**        | Améliorer les procédures, documenter, former       | Mise à jour des procédures internes, relecture collective des configs |
+
+---
+
+## **Outils et pratiques de maintien en condition de sécurité**
+
+Pour garantir l’efficacité de cette amélioration continue, plusieurs moyens peuvent être mise en place:
+
+| Moyen                                            | Objectif                                                          | Risques concernés |
+| ------------------------------------------------ | ----------------------------------------------------------------- | ----------------- |
+| **Veille technologique** (CVE, CERT)             | Anticiper les 0-day et vulnérabilités critiques                   | 1c, 16            |
+| **Audit de permissions et tests de sécurité**    | Réduire les risques d’erreurs humaines ou de failles applicatives | 10, 15, 3a        |
+| **Supervision active (Prometheus/Grafana)**      | Détecter les anomalies système et comportements anormaux          | 1d, 7b            |
+| **Revues de logs & configurations**              | Détecter les dérives ou erreurs manuelles                         | 10, 13            |
+| **Sauvegardes testées**                          | Vérifier la capacité réelle de récupération (RPO/RTO)             | 4, 10             |
+| **Documentation claire & formations régulières** | Renforcer la transmission de savoir et éviter les erreurs         | 15, 10            |
 
 ---
 
