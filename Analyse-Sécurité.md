@@ -14,24 +14,28 @@ Et un pare-feu installé directement sur l’hôte.
 ![admin_diag](https://github.com/user-attachments/assets/ccec5238-2247-4fc0-939b-eb0c0c0bbf1e)
 
 ### Description du schéma
-Le schéma représente un VPS et les services (conteneurs Docker) qu'il héberge.
-Pour chaque conteneur, nous avons :
+Le schéma représente un VPS (VPS1 55.36.180.56) et les services (conteneurs Docker) qu'il héberge.
+Pour chqaue conteneur nous avons : 
+* Son FQDN
+* Ses ports ouverts et publiés
+* son nom de conteneur et le version de l'image utilisée
+* Son adddresse IP interne au sein de l'environement docker
 
-* Son FQDN (s’il y a lieu)
-* Ses ports publiés et ouverts
-* Son nom de conteneur
+Les services conteneurisés sur VPS1 sont :
+* Serveur Web (Nginx) : Agit comme reverse proxy et sert le contenu web
+* Application PHP (PHP-FPM) : Exécute la buisness logic des site web
+* Base de données (MariaDB) : Stock les données des applications
+* Serveur DNS (Bind9) : Gère les résolutions de noms de domaine pour i2-6.ephec-ti.be.
+* Serveur Mail (Docker-mailserver) : Gère les e-mails
 
-Nous pouvons aussi voir les différents réseaux qui isolent les communications des conteneurs.
-Le premier, **Zone DMZ**, permet la communication entre DNS, Nginx et PHP.
-Le deuxième, **Zone DB**, permet la communication entre PHP et MariaDB.
-Cette organisation permet à nos services sensibles (MariaDB) d’être plus isolés et de ne pas être directement ouverts sur la machine à portée de vulnérabilité.
+Pour les réseaux nous avons :
+* dmz_net (172.18.x.x) qui assure la communication entre le serveur web et l'application PHP. Ce réseau est destinée aux services exposés et aux requètes externes.
+* db_net (172.19.x.x) qui sert à isoler la base de données, seul l'application PHP peut y accéder. Cela sert à protéger la base de données en limitant la surface d'attaque.
+* Le serveur DNS (172.17.0.2) et le serveur mail (172.20.0.2) sont sur leurs propres sous réseaux et connectés grâce à des ports hôtes. Leur isolation permet d'augmenter la sécurité du réseau.
 
-En ce qui concerne **MailServer**, il ne nécessite pas de communication avec les autres conteneurs. Il est donc isolé.
+Tous les conteneurs sont sur l'hôte VPS1 et est protégé par un firewall ufw. Ne permet l'entrée que du trafic destiné aux ports publiés par les services.
 
-Et tous ces conteneurs se trouvent derrière un pare-feu (UFW) ne laissant passer que les ports autorisés.
-
-Tout cela se trouve dans l'hôte, qui lui-même est directement connecté à Internet.
-
+Les VPS2 et VPS3 sont aussi connectés au réseau et protégé par ufw mais n'ébergent aucun services.
 
 # **1. Liste des biens à protéger**
 
